@@ -1,0 +1,61 @@
+package com.ollo.api.model;
+
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+@Entity
+@Table(name = "reading")
+public class Reading {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "sensor_id", nullable = false)
+    private Sensor sensor;
+    @Column(name = "measured_value", nullable = false, precision = 10, scale = 3)
+    private BigDecimal measuredValue;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ReadingQuality quality;
+    @Column(name = "measured_at", nullable = false)
+    private Instant measuredAt;
+    @Column(name = "received_at", nullable = false, insertable = false, updatable = false)
+    private Instant receivedAt;
+
+    protected Reading() {
+    }
+
+    public Reading(Sensor sensor, BigDecimal measuredValue, ReadingQuality quality, Instant measuredAt) {
+        this.sensor = sensor;
+        this.measuredValue = measuredValue;
+        this.quality = quality;
+        this.measuredAt = measuredAt;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Sensor getSensor() {
+        return sensor;
+    }
+
+    public BigDecimal getMeasuredValue() {
+        return measuredValue;
+    }
+
+    public ReadingQuality getQuality() {
+        return quality;
+    }
+
+    public Instant getMeasuredAt() {
+        return measuredAt;
+    }
+
+    public Instant getReceivedAt() {
+        return receivedAt;
+    }
+}
