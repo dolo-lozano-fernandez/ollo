@@ -58,4 +58,28 @@ public class Reading {
     public Instant getReceivedAt() {
         return receivedAt;
     }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setSensor(Sensor sensor) {
+        this.sensor = sensor;
+    }
+
+    public void setMeasuredValue(BigDecimal measuredValue) {
+        this.measuredValue = measuredValue;
+    }
+
+    public void setQuality(ReadingQuality quality) {
+        this.quality = quality;
+    }
+
+    public void setMeasuredAt(Instant measuredAt) {
+        this.measuredAt = measuredAt;
+    }
+
+    public void setReceivedAt(Instant receivedAt) {
+        this.receivedAt = receivedAt;
+    }
 }
