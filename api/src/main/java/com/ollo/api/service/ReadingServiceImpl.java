@@ -55,6 +55,8 @@ public class ReadingServiceImpl implements ReadingService {
             Reading reading = readingMapper.toEntity(item, sensor, dto.getTimestamp(), quality);
             readingRepository.save(reading);
         }
+
+        device.markSeen(dto.getTimestamp());
     }
 
     private ReadingQuality qualityOf(Sensor sensor, BigDecimal value) {

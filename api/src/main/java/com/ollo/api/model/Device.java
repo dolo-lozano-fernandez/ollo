@@ -76,4 +76,10 @@ public class Device {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+
+    public void markSeen(Instant seenAt){
+        this.online = true;
+        this.lastSeenAt = seenAt;
+    }
 }
