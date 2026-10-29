@@ -9,5 +9,5 @@ import java.util.List;
 import java.util.Optional;
 @Repository
 public interface SensorRepository extends JpaRepository<Sensor,Integer> {
-
+    Optional<Sensor> findByDeviceAndTag(Device device, String tag);
 }

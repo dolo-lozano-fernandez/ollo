@@ -22,7 +22,7 @@ public class SensorController {
     }
 
      @GetMapping("/{id}")
-    public ResponseEntity<SensorResponseDto> getSensorById(Integer id){
+    public ResponseEntity<SensorResponseDto> getSensorById(@PathVariable("id") Integer id){
         SensorResponseDto sensors = sensorSericeImp.getSensorById(id);
 
         return ResponseEntity.ok(sensors);

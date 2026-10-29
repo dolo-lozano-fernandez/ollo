@@ -6,6 +6,7 @@ import com.ollo.api.model.Sensor;
 import com.ollo.api.dto.SensorResponseDto;
 import com.ollo.api.repository.SensorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,7 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<SensorResponseDto> getAllSensors(){
        List<Sensor> sensors =  sensorRepository.findAll();
         List<SensorResponseDto>  sensorsResponse = new ArrayList<>();
@@ -36,6 +38,7 @@ public class SensorServiceImpl implements SensorService {
 
 
      @Override
+     @Transactional(readOnly = true)
     public SensorResponseDto getSensorById(Integer id){
         Sensor sensor = sensorRepository.findById(id).orElse(null);
 
@@ -47,5 +50,6 @@ public class SensorServiceImpl implements SensorService {
 
         
     }
-    
+
+
 }

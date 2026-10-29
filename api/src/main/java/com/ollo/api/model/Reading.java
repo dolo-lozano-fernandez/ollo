@@ -25,7 +25,7 @@ public class Reading {
     @Column(name = "received_at", nullable = false, insertable = false, updatable = false)
     private Instant receivedAt;
 
-    protected Reading() {
+    public Reading() {
     }
 
     public Reading(Sensor sensor, BigDecimal measuredValue, ReadingQuality quality, Instant measuredAt) {

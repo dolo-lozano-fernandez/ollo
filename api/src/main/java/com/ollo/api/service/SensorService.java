@@ -7,4 +7,5 @@ public interface SensorService{
 
     List<SensorResponseDto> getAllSensors();
     SensorResponseDto getSensorById(Integer id);
+
 }
