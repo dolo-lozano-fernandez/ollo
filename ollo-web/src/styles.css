@@ -1,3 +1,44 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
 @plugin "daisyui";
+@plugin "daisyui/theme" {
+  name: "ollo";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #071226;
+  --color-base-200: #0F1A31;
+  --color-base-300: #1C2741;
+  --color-base-content: #E6EDF7;
+  --color-primary: #5EEAD4;
+  --color-primary-content: #062A26;
+  --color-secondary: #A78BFA;
+  --color-secondary-content: #1A1033;
+  --color-accent: #22D3EE;
+  --color-accent-content: #052A33;
+  --color-neutral: #16213A;
+  --color-neutral-content: #E6EDF7;
+  --color-info: #60A5FA;
+  --color-info-content: #04152E;
+  --color-success: #34D399;
+  --color-success-content: #052E1F;
+  --color-warning: #FACC15;
+  --color-warning-content: #1F1A05;
+  --color-error: #F87171;
+  --color-error-content: #1F0707;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
