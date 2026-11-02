@@ -1,5 +1,13 @@
 package com.ollo.api.service;
 
+import java.math.BigDecimal;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.server.ResponseStatusException;
+
 import com.ollo.api.dto.ReadingItemDto;
 import com.ollo.api.dto.ReadingRequestDto;
 import com.ollo.api.mapper.ReadingMapper;
@@ -10,15 +18,9 @@ import com.ollo.api.model.Sensor;
 import com.ollo.api.repository.DeviceRepository;
 import com.ollo.api.repository.ReadingRepository;
 import com.ollo.api.repository.SensorRepository;
-import com.ollo.api.service.ReadingService;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
-
-import java.math.BigDecimal;
 
 @Service
+@Validated 
 public class ReadingServiceImpl implements ReadingService {
 
     private final DeviceRepository deviceRepository;

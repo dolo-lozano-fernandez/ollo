@@ -1,0 +1,64 @@
+package com.ollo;
+
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.Locale;
+import java.util.Random;
+
+import org.eclipse.paho.client.mqttv3.MqttClient;
+import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
+import org.eclipse.paho.client.mqttv3.MqttMessage;
+import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
+
+public class Simulator {
+
+    private static final String BROKER_URL = "tcp://localhost:1883";
+    private static final String CLIENT_ID = "ollo-sim-esp32-htst-01";
+    private static final String DEVICE = "esp32-htst-01";
+    private static final String TOPIC = "ollo/" + DEVICE + "/readings";
+
+    private static final Random RANDOM = new Random();
+
+    private static final String JSON_TEMPLATE = """
+        {
+          "device": "%s",
+          "timestamp": "%s",
+          "readings": [
+            { "tag": "TT-101", "value": %.2f, "unit": "°C" },
+            { "tag": "PT-101", "value": %.2f, "unit": "bar" },
+            { "tag": "FT-101", "value": %.2f, "unit": "L/min" }
+          ]
+        }
+        """;
+
+    public static void main(String[] args) throws Exception {
+        MqttClient client = new MqttClient(BROKER_URL, CLIENT_ID, new MemoryPersistence());
+        MqttConnectOptions options = new MqttConnectOptions();
+        options.setAutomaticReconnect(true);
+        options.setCleanSession(true);
+        client.connect(options);
+        while (true) {
+
+            double tt = vary(72.4, 0.1);
+            double pt = vary(2.15, 0.02);
+            double ft = vary(12.6, 0.1);
+
+            String timestamp = Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();
+            String json = String.format(Locale.ROOT, JSON_TEMPLATE, DEVICE, timestamp, tt, pt, ft);
+
+            MqttMessage message = new MqttMessage(json.getBytes(StandardCharsets.UTF_8));
+            message.setQos(1);
+            client.publish(TOPIC, message);
+            System.out.println("Simulator connected to " + BROKER_URL + ", publishing on " + TOPIC);
+            System.out.println(json);
+            Thread.sleep(1000);
+
+        }
+    }
+    
+
+    private static double vary(double normal, double maxVariation) {
+        return normal + (RANDOM.nextDouble() * 2 - 1) * maxVariation;
+    }
+}
