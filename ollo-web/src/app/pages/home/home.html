@@ -1,0 +1,5 @@
+<div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+  @for (reading of readings(); track reading.sensorId) {
+    <app-variable-card [reading]="reading" />
+  }
+</div>
