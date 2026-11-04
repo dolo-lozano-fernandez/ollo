@@ -40,8 +40,8 @@ public class Simulator {
         client.connect(options);
         while (true) {
 
-            double tt = vary(72.4, 0.1);
-            double pt = vary(2.15, 0.02);
+            double tt = vary(73.5, 0.1);
+            double pt = vary(3, 0.02);
             double ft = vary(12.6, 0.1);
 
             String timestamp = Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();
