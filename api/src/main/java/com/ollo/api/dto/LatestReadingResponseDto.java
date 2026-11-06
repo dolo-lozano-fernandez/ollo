@@ -7,6 +7,7 @@ import com.ollo.api.model.SensorType;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+/** DTO de salida del último valor de un sensor; cuerpo de {@code GET /api/readings/latest}. */
 public class LatestReadingResponseDto {
 
     private Long sensorId;

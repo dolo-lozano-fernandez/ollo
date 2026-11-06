@@ -3,8 +3,36 @@ package com.ollo.api.service;
 import java.util.List;
 
 import com.ollo.api.dto.PendingAlarmResponseDto;
+import com.ollo.api.exception.ResourceNotFoundException;
 
+/**
+ * Servicio de alarmas de proceso. Agrupa las operaciones sobre las
+ * alarmas que el operador ve y gestiona desde el panel de control.
+ */
 public interface AlarmService {
+
+       /**
+     * Devuelve las alarmas que el operador debe ver en pantalla: las
+     * activas y las ya finalizadas pero aún sin reconocer, ordenadas
+     * de la más reciente a la más antigua.
+     *
+     * @return lista de alarmas pendientes (vacía si no hay ninguna).
+     */
     List<PendingAlarmResponseDto> findPending();
+
+
+    
+      /**
+     * Marca una alarma como reconocida por el usuario administrador,
+     * con el momento actual y un comentario opcional. El reconocimiento
+     * es permanente: una alarma ya reconocida no cambia al volver a
+     * invocar este método.
+     *
+     * @param id      identificador de la alarma a reconocer.
+     * @param comment nota opcional del operador (máximo 255 caracteres).
+     * @throws ResourceNotFoundException si la alarma o el usuario
+     *         administrador no existen.
+     */
+
     void acknowledge(Long id, String comment);
 }

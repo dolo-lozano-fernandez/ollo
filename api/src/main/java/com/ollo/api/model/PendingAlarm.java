@@ -12,6 +12,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/** Vista {@code v_pending_alarm}: alarmas que el operador debe ver en pantalla. */
 @Entity
 @Immutable
 @Table(name = "v_pending_alarm")

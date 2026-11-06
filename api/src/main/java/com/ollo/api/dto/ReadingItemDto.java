@@ -1,6 +1,8 @@
 package com.ollo.api.dto;
 
 
+
+/** Una lectura individual dentro de un mensaje de telemetría (tag, valor, unidad). */
 public class ReadingItemDto {
  private String tag;
  private double value;

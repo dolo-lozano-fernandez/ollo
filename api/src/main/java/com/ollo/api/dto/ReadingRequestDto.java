@@ -4,6 +4,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/** Cuerpo de la petición de 
+ * {@code POST /api/readings}: código del dispositivo, momento y lista de lecturas. */
 public class ReadingRequestDto {
     private String device;
     private Instant timestamp;

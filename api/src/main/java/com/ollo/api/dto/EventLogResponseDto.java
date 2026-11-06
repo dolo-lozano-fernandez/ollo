@@ -3,6 +3,8 @@ package com.ollo.api.dto;
 import com.ollo.api.model.EventType;
 import java.time.Instant;
 
+
+/** DTO de salida de una entrada del registro de auditoría. */
 public class EventLogResponseDto {
 
     private Long id;

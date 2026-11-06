@@ -6,7 +6,7 @@ import java.time.Instant;
 import com.ollo.api.model.AlarmPriority;
 import com.ollo.api.model.LimitType;
 
-
+/** DTO de salida de una alarma pendiente de ver o reconocer; cuerpo de {@code GET /api/alarms/pending}. */
 public class PendingAlarmResponseDto {
     
     private Long id;

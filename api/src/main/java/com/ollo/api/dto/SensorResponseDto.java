@@ -4,6 +4,9 @@ import com.ollo.api.model.SensorSource;
 import com.ollo.api.model.SensorType;
 import java.math.BigDecimal;
 
+
+/** DTO de salida de un sensor del catálogo; cuerpo de 
+ * {@code GET /api/sensors} y {@code GET /api/sensors/{id}}. */
 public class SensorResponseDto {
 
     private Integer id;

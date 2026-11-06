@@ -11,6 +11,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Implementación por defecto de {@link SensorService}. Lee los
+ * sensores directamente de la tabla {@code sensor}.
+ */
 @Service
 public class SensorServiceImpl implements SensorService {
 

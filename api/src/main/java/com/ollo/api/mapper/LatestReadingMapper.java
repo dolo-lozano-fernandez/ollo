@@ -4,6 +4,12 @@ import com.ollo.api.dto.LatestReadingResponseDto;
 import com.ollo.api.model.LatestReading; // Importa tu entidad con su nombre correcto
 import org.springframework.stereotype.Component;
 
+
+/**
+ * Convierte la entidad {@link LatestReading} de la vista
+ * {@code v_latest_reading} en su DTO de salida
+ * {@link LatestReadingResponseDto}.
+ */
 @Component
 public class LatestReadingMapper {
 

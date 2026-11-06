@@ -27,6 +27,14 @@ import com.ollo.api.repository.ProcessParameterRepository;
 import com.ollo.api.repository.ReadingRepository;
 import com.ollo.api.repository.SensorRepository;
 
+/**
+ * Implementación por defecto de {@link ReadingService}.
+ *
+ * Gestiona la ingesta de lecturas desde los dispositivos: valida la
+ * calidad de cada medida contra el rango del instrumento, mantiene al
+ * día el estado de conexión del dispositivo, calcula las variables
+ * derivadas (RT-101) y evalúa las alarmas tras cada lectura.
+ */
 @Service
 @Validated
 public class ReadingServiceImpl implements ReadingService {
@@ -50,6 +58,26 @@ public class ReadingServiceImpl implements ReadingService {
         this.alarmRepository = alarmRepository;
     }
 
+
+        /**
+     * {@inheritDoc}
+     *
+     * <p>Esta implementación procesa cada lectura del mensaje en el orden
+     * en que llega:
+     * <ol>
+     *   <li>Busca el dispositivo por su código.</li>
+     *   <li>Para cada lectura, busca el sensor correspondiente, determina
+     *       la calidad comparando con el rango del instrumento, guarda la
+     *       lectura y evalúa si genera o cierra una alarma.</li>
+     *   <li>Si entre las lecturas hay un FT-101 con calidad GOOD y caudal
+     *       superior a 0,1 L/min, calcula y guarda RT-101 con la misma
+     *       fecha que el FT-101 de origen.</li>
+     *   <li>Marca el dispositivo como visto con el momento de las medidas.</li>
+     * </ol>
+     *
+     * <p>Toda la operación corre dentro de una única transacción: si falla
+     * cualquier paso, nada se persiste.
+     */
     @Transactional()
     @Override
     public void ingest(ReadingRequestDto dto) {
@@ -84,6 +112,8 @@ public class ReadingServiceImpl implements ReadingService {
         device.markSeen(dto.getTimestamp());
     }
 
+
+    /** Decide si una lectura está dentro del rango del instrumento. */
     private ReadingQuality qualityOf(Sensor sensor, BigDecimal value) {
         boolean inRange = value.compareTo(sensor.getRangeMin()) >= 0
                 && value.compareTo(sensor.getRangeMax()) <= 0;
@@ -94,6 +124,20 @@ public class ReadingServiceImpl implements ReadingService {
         }
     }
 
+
+        /**
+     * Calcula el tiempo de retención RT-101 a partir de una lectura de
+     * FT-101 y del volumen configurado del tubo de mantenimiento, con la
+     * fórmula {@code RT = volumen / caudal × 60} (segundos). La lectura
+     * resultante hereda la calidad y el momento de FT-101.
+     *
+     * @param device    dispositivo al que pertenece la lectura.
+     * @param ftReading lectura de FT-101 (caudal) a partir de la cual
+     *                  calcular RT-101.
+     * @throws ResourceNotFoundException si no está configurado el
+     *         parámetro {@code holding_tube_volume} del dispositivo o si
+     *         no existe el sensor RT-101.
+     */
     private void calculateHoldingTime(Device device, Reading ftReading) {
         ProcessParameter param = parameterRepository.findByDeviceAndParamKey(device, "holding_tube_volume").orElse(null);
         BigDecimal holdingTime;
@@ -116,6 +160,18 @@ public class ReadingServiceImpl implements ReadingService {
 
     }
 
+
+        /**
+     * Evalúa la alarma asociada a una lectura y actúa en consecuencia:
+     * crea una nueva alarma si la lectura cruzó un límite y no había
+     * una abierta; cierra la alarma abierta si la lectura ha vuelto a
+     * la normalidad; no hace nada si la condición no ha cambiado.
+     *
+     * Las lecturas con calidad UNCERTAIN o BAD no disparan ni cierran
+     * alarmas.
+     *
+     * @param reading lectura recién guardada sobre la que evaluar.
+     */
     private void evaluateAlarm(Reading reading) {
         if (reading.getQuality().equals(ReadingQuality.UNCERTAIN) || reading.getQuality().equals(ReadingQuality.BAD)) {
             return;
@@ -155,7 +211,7 @@ public class ReadingServiceImpl implements ReadingService {
             }
         } else {
             if (alarm != null) {
-                return;
+               return; 
             } else {
                 String message = buildMessage(sensor, toLimitType(alarmState),limit);
                 Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, message, reading.getMeasuredValue(), limit, reading.getMeasuredAt());
@@ -165,6 +221,8 @@ public class ReadingServiceImpl implements ReadingService {
         }
     }
 
+
+    /** Traduce el estado de alarma al tipo de límite que se cruzó. */
     private LimitType toLimitType(AlarmState state) {
         return switch (state) {
             case LOW ->
@@ -181,6 +239,17 @@ public class ReadingServiceImpl implements ReadingService {
 
     }
 
+
+        /**
+     * Construye el texto humano que se guarda en la alarma. Formato:
+     * {@code TAG - Alarma TIPO (valor unidad)}, con el número formateado
+     * con una cifra decimal y la coma como separador decimal.
+     *
+     * @param sensor     sensor que disparó la alarma.
+     * @param limitType  tipo de límite cruzado (LL, L, H o HH).
+     * @param limitValue valor del límite que se cruzó.
+     * @return texto listo para mostrar al operador.
+     */
     private String buildMessage(Sensor sensor, LimitType limitType, BigDecimal limitValue) {
 
         return String.format(Locale.of("es", "ES"), "%s - Alarma %s (%.1f %s)", sensor.getTag(), limitType.name(), limitValue.doubleValue(),sensor.getUnit());

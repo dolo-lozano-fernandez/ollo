@@ -6,6 +6,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+
+/** Repositorio JPA de {@link LatestReading} sobre la vista {@code v_latest_reading}. */
 @Repository
 public interface LatestReadingRepository extends JpaRepository<LatestReading,Long> {
  List<LatestReading> findAllByOrderByTagAsc();

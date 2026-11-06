@@ -5,6 +5,7 @@ import com.ollo.api.model.LimitType;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+/** DTO de salida de una alarma de proceso completa (incluye su ciclo de vida). */
 public class AlarmResponseDto {
 
     private Long id;

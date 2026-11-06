@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+
+/** Instrumento de medida o variable calculada de un dispositivo, con su rango y límites LL/L/H/HH. */
 @Entity
 @Table(name="sensor")
 public class Sensor {

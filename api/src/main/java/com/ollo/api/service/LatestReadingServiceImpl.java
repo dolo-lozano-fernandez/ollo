@@ -10,6 +10,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementación por defecto de {@link LatestReadingService}. Consulta
+ * la vista {@code v_latest_reading}, que ya resuelve el último valor
+ * por sensor en una sola lectura.
+ */
 @Service
 public class LatestReadingServiceImpl implements LatestReadingService {
     private  final LatestReadingRepository latestReadingRepository;

@@ -3,6 +3,8 @@ package com.ollo.api.model;
 import jakarta.persistence.*;
 import java.time.Instant;
 
+
+/** Entrada del registro de auditoría: quién hizo qué y cuándo en el sistema. */
 @Entity
 @Table(name = "event_log")
 public class EventLog {

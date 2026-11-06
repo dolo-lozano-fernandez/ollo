@@ -17,6 +17,9 @@ import com.ollo.api.repository.AlarmRepository;
 import com.ollo.api.repository.AppUserRepository;
 import com.ollo.api.repository.PendingAlarmRepository;
 
+/**
+ * Implementación por defecto de {@link AlarmService}.
+ */
 @Service
 public class AlarmServiceImpl implements AlarmService {
 
@@ -32,6 +35,12 @@ public class AlarmServiceImpl implements AlarmService {
         this.alarmRepository = alarmRepository;
     }
 
+        /**
+     * {@inheritDoc}
+     *
+     * <p>Esta implementación consulta la vista {@code v_pending_alarm}, que
+     * agrupa las alarmas activas y las no reconocidas en una sola consulta.
+     */
     @Transactional(readOnly = true)
     @Override
     public List<PendingAlarmResponseDto> findPending() {

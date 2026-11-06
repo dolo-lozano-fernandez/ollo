@@ -20,6 +20,14 @@ import com.ollo.api.service.ReadingService;
 import jakarta.annotation.PreDestroy;
 import tools.jackson.databind.ObjectMapper;
 
+
+/**
+ * Escucha el topic MQTT configurado y, por cada mensaje recibido, lo
+ * deserializa a {@link ReadingRequestDto} y lo pasa al
+ * {@link ReadingService} para su ingesta. Es la entrada principal de
+ * datos del sistema cuando los dispositivos (ESP32 o simulador)
+ * publican sus lecturas.
+ */
 @Component
 public class MqttReadingListener {
 
@@ -43,6 +51,12 @@ public class MqttReadingListener {
         this.objectMapper = objectMapper;
     }
 
+
+        /**
+     * Se conecta al broker MQTT cuando la aplicación ha terminado de
+     * arrancar y se suscribe al topic configurado con QoS 1. La conexión
+     * se reintenta automáticamente si se pierde ({@code automaticReconnect}).
+     */
     @EventListener(ApplicationReadyEvent.class)
     public void connect() {
         try {
@@ -63,6 +77,17 @@ public class MqttReadingListener {
         }
     }
 
+
+        /**
+     * Callback invocado por el cliente MQTT por cada mensaje recibido.
+     * Convierte el JSON a {@link ReadingRequestDto} y lo pasa al servicio
+     * de ingesta. Si la deserialización o la ingesta fallan, el mensaje
+     * se descarta con un aviso en el log para que la pérdida no detenga
+     * el flujo.
+     *
+     * @param topic   topic del que llega el mensaje.
+     * @param message mensaje MQTT recibido.
+     */
     private void handleMessage(String topic, MqttMessage message) {
         try {
             String json = new String(message.getPayload(), StandardCharsets.UTF_8);
@@ -73,6 +98,11 @@ public class MqttReadingListener {
         }
     }
 
+
+        /**
+     * Cierra la conexión con el broker de forma limpia cuando el
+     * contexto de Spring se destruye.
+     */
     @PreDestroy
     public void disconnect() {
         try {

@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+
+/** Medida individual de un sensor en un instante dado; forma el histórico. */
 @Entity
 @Table(name = "reading")
 public class Reading {

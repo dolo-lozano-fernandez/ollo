@@ -5,6 +5,12 @@ import org.springframework.stereotype.Component;
 import com.ollo.api.dto.PendingAlarmResponseDto;
 import com.ollo.api.model.PendingAlarm;
 
+
+/**
+ * Convierte la entidad {@link PendingAlarm} de la vista
+ * {@code v_pending_alarm} en su DTO de salida
+ * {@link PendingAlarmResponseDto}.
+ */
 @Component 
 public class PendingAlarmMapper {
 

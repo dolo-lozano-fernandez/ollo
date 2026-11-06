@@ -15,6 +15,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+
+/** Alarma de proceso: representa cada cruce de un límite por un sensor. */
 @Entity
 @Table(name = "alarm")
 public class Alarm {

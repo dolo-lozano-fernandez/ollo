@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+
+/** Constante de proceso configurable por dispositivo (p. ej. volumen del tubo). */
 @Entity
 @Table(name = "process_parameter")
 public class ProcessParameter {

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.Instant;
 
+/** Usuario de la aplicación con su rol (OPERATOR, SUPERVISOR o ADMIN). */
 @Entity
 @Table(name = "app_user")
 public class AppUser {

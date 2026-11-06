@@ -5,6 +5,8 @@ import org.hibernate.annotations.Immutable;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+
+/** Vista {@code v_latest_reading}: último valor registrado de cada sensor activo. */
 @Entity
 @Immutable
 @Table(name = "v_latest_reading")

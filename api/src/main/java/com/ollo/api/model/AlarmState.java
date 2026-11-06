@@ -2,6 +2,8 @@ package com.ollo.api.model;
 
 import java.math.BigDecimal;
 
+
+/** Zona de alarma en la que cae una lectura (NORMAL, LOW, LOW_LOW, HIGH, HIGH_HIGH). */
 public enum AlarmState {
     NORMAL, LOW, LOW_LOW, HIGH, HIGH_HIGH;
 

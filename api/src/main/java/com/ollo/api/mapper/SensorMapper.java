@@ -4,6 +4,11 @@ import com.ollo.api.dto.SensorResponseDto;
 import com.ollo.api.model.Sensor;
 import org.springframework.stereotype.Component;
 
+
+/**
+ * Convierte la entidad {@link Sensor} en su DTO de salida
+ * {@link SensorResponseDto} para los endpoints del catálogo de sensores.
+ */
 @Component
 public class SensorMapper {
 

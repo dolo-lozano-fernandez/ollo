@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Dispositivo de campo (ESP32 o simulador) que publica lecturas por MQTT. */
 @Entity
 @Table(name = "device")
 public class Device {

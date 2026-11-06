@@ -1,29 +1,57 @@
 package com.ollo.api.controller;
 
 import com.ollo.api.dto.SensorResponseDto;
+import com.ollo.api.exception.ResourceNotFoundException;
 import com.ollo.api.service.SensorServiceImpl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+
+/**
+ * Controlador REST del catálogo de sensores.
+ *
+ * Expone los endpoints bajo {@code /api/sensors} para consultar los
+ * sensores configurados en el sistema (temperatura, presión, caudal y
+ * tiempo de retención) y el detalle de un sensor concreto.
+ */
+
 @RestController
 @RequestMapping("/api/sensors")
 public class SensorController {
-    private final SensorServiceImpl sensorSericeImp;
+    private final SensorServiceImpl sensorServiceImp;
 
-    public SensorController(SensorServiceImpl sensorSericeImp){
-        this.sensorSericeImp = sensorSericeImp;
+    public SensorController(SensorServiceImpl sensorServiceImp){
+        this.sensorServiceImp = sensorServiceImp;
     }
 
+
+    /**
+     * Devuelve el catálogo completo de sensores activos, ordenados por
+     * tag. Lo usa el frontend para construir el panel de inicio y para
+     * las pantallas de configuración.
+     *
+     * @return HTTP 200 con la lista de sensores activos.
+     */
     @GetMapping
     public ResponseEntity<List<SensorResponseDto>> getAllSensors(){
-        List<SensorResponseDto> sensors = sensorSericeImp.getAllSensors();
+        List<SensorResponseDto> sensors = sensorServiceImp.getAllSensors();
 
         return ResponseEntity.ok(sensors);
     }
 
+
+    /**
+     * Devuelve el detalle de un sensor por su identificador.
+     *
+     * @param id identificador numérico del sensor.
+     * @return HTTP 200 con los datos del sensor: tag, nombre, tipo,
+     *         origen, unidad, rango de medida y límites de alarma.
+     * @throws ResourceNotFoundException si no existe ningún sensor con
+     *         ese identificador.
+     */
      @GetMapping("/{id}")
     public ResponseEntity<SensorResponseDto> getSensorById(@PathVariable("id") Integer id){
-        SensorResponseDto sensors = sensorSericeImp.getSensorById(id);
+        SensorResponseDto sensors = sensorServiceImp.getSensorById(id);
 
         return ResponseEntity.ok(sensors);
     }
