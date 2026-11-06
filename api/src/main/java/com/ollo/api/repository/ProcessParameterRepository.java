@@ -1,9 +1,14 @@
 package com.ollo.api.repository;
 
-import com.ollo.api.model.ProcessParameter;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-@Repository
-public interface ProcessParameterRepository extends JpaRepository<ProcessParameter, Integer> {
+import com.ollo.api.model.Device;
+import com.ollo.api.model.ProcessParameter;
+
+@Repository 
+public interface ProcessParameterRepository extends  JpaRepository<ProcessParameter, Integer>{
+    Optional<ProcessParameter> findByDeviceAndParamKey(Device device, String paramKey);
 }

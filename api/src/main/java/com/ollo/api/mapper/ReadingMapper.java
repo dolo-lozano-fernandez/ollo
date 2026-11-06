@@ -1,14 +1,14 @@
 package com.ollo.api.mapper;
 
+import java.math.BigDecimal;
+import java.time.Instant;
+
+import org.springframework.stereotype.Component;
+
 import com.ollo.api.dto.ReadingItemDto;
-import com.ollo.api.dto.ReadingRequestDto;
 import com.ollo.api.model.Reading;
 import com.ollo.api.model.ReadingQuality;
 import com.ollo.api.model.Sensor;
-import org.springframework.stereotype.Component;
-
-import java.math.BigDecimal;
-import java.time.Instant;
 @Component
 public class ReadingMapper {
 
