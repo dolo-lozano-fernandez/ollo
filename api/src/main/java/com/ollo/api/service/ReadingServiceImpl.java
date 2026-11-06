@@ -51,7 +51,7 @@ public class ReadingServiceImpl implements ReadingService {
         this.alarmRepository = alarmRepository;
     }
 
-    @Transactional
+    @Transactional(readOnly=true)
     @Override
     public void ingest(ReadingRequestDto dto) {
         Device device = deviceRepository.findByCode(dto.getDevice())
