@@ -8,6 +8,7 @@ import java.util.Random;
 
 import org.eclipse.paho.client.mqttv3.MqttClient;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
+import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
@@ -38,6 +39,17 @@ public class Simulator {
         options.setAutomaticReconnect(true);
         options.setCleanSession(true);
         client.connect(options);
+        Runtime.getRuntime().addShutdownHook(new Thread(()->{
+            try {
+                if(client.isConnected()){
+                    client.disconnect();
+                }
+                client.close();
+                System.out.println("MQTT client close cleanly");
+            } catch (MqttException e) {
+              System.err.println("Error closing MQTT client: " + e.getMessage());
+            }
+        }));
         while (true) {
 
             double tt = vary(73.5, 0.1);
