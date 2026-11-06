@@ -2,6 +2,7 @@ package com.ollo.api.service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Locale;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -71,7 +72,7 @@ public class ReadingServiceImpl implements ReadingService {
             Reading reading = readingMapper.toEntity(item, sensor, dto.getTimestamp(), quality);
 
             readingRepository.save(reading);
-             evaluateAlarm(reading);
+            evaluateAlarm(reading);
 
             if (sensor.getTag().equals("FT-101")) {
                 ftReading = reading;
@@ -79,7 +80,6 @@ public class ReadingServiceImpl implements ReadingService {
 
         }
 
-       
         if (ftReading != null && ftReading.getQuality().equals(ReadingQuality.GOOD) && ftReading.getMeasuredValue().compareTo(BigDecimal.valueOf(0.1)) > 0) {
             calculateHoldingTime(device, ftReading);
         }
@@ -116,7 +116,7 @@ public class ReadingServiceImpl implements ReadingService {
 
         Reading rtReading = new Reading(rtSensor, holdingTime, ftReading.getQuality(), ftReading.getMeasuredAt());
         readingRepository.save(rtReading);
-         evaluateAlarm(rtReading);
+        evaluateAlarm(rtReading);
 
     }
 
@@ -127,7 +127,7 @@ public class ReadingServiceImpl implements ReadingService {
         Sensor sensor = reading.getSensor();
         AlarmState alarmState = AlarmState.evaluate(reading.getMeasuredValue(), reading.getSensor());
         AlarmPriority alarmPriority = null;
-        BigDecimal limit= null;
+        BigDecimal limit = null;
 
         if (alarmState.equals(AlarmState.HIGH) || alarmState.equals(AlarmState.LOW)) {
             alarmPriority = AlarmPriority.MEDIUM;
@@ -161,7 +161,8 @@ public class ReadingServiceImpl implements ReadingService {
             if (alarm != null) {
                 return;
             } else {
-                Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, "TEXTO", reading.getMeasuredValue(), limit, reading.getMeasuredAt());
+                String message = buildMessage(sensor, toLimitType(alarmState),limit);
+                Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, message, reading.getMeasuredValue(), limit, reading.getMeasuredAt());
                 alarmRepository.save(newAlarm);
 
             }
@@ -183,4 +184,10 @@ public class ReadingServiceImpl implements ReadingService {
         };
 
     }
+
+    private String buildMessage(Sensor sensor, LimitType limitType, BigDecimal limitValue) {
+
+        return String.format(Locale.of("es", "ES"), "%s - Alarma %s (%.1f %s)", sensor.getTag(), limitType.name(), limitValue.doubleValue(),sensor.getUnit());
+    }
+
 }
