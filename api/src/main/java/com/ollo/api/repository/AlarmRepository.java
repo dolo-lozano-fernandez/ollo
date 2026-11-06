@@ -12,5 +12,12 @@ import com.ollo.api.model.Sensor;
 @Repository
 public interface AlarmRepository extends JpaRepository<Alarm,Long> {
 
+        /**
+     * Busca la alarma abierta de un sensor, si existe. Una alarma está
+     * abierta mientras no se ha cerrado (su {@code cleared_at} es {@code NULL}).
+     *
+     * @param sensor sensor sobre el que buscar.
+     * @return la alarma abierta o vacío si el sensor no tiene ninguna.
+     */
     Optional<Alarm> findBySensorAndClearedAtIsNull(Sensor sensor);
 }

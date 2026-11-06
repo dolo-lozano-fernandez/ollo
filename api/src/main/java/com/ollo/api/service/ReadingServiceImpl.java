@@ -206,13 +206,9 @@ public class ReadingServiceImpl implements ReadingService {
             if (alarm != null) {
                 alarm.clear(reading.getMeasuredAt());
                 alarmRepository.save(alarm);
-            } else {
-                return;
             }
         } else {
-            if (alarm != null) {
-               return; 
-            } else {
+            if (alarm == null) {
                 String message = buildMessage(sensor, toLimitType(alarmState),limit);
                 Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, message, reading.getMeasuredValue(), limit, reading.getMeasuredAt());
                 alarmRepository.save(newAlarm);

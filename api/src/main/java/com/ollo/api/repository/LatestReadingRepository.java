@@ -10,5 +10,11 @@ import java.util.List;
 /** Repositorio JPA de {@link LatestReading} sobre la vista {@code v_latest_reading}. */
 @Repository
 public interface LatestReadingRepository extends JpaRepository<LatestReading,Long> {
+
+        /**
+     * Devuelve el último valor de cada sensor activo, ordenados por tag.
+     *
+     * @return lista de últimas lecturas.
+     */
  List<LatestReading> findAllByOrderByTagAsc();
 }

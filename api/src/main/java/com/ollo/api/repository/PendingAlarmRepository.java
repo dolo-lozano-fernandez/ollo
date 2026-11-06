@@ -11,5 +11,11 @@ import com.ollo.api.model.PendingAlarm;
 /** Repositorio JPA de {@link PendingAlarm} sobre la vista {@code v_pending_alarm}. */
 @Repository 
 public interface  PendingAlarmRepository extends JpaRepository<PendingAlarm, Long> {
+        /**
+     * Devuelve las alarmas que el operador debe ver, ordenadas de la más
+     * reciente a la más antigua.
+     *
+     * @return lista de alarmas pendientes.
+     */
     List<PendingAlarm> findAllByOrderByRaisedAtDesc();
 }

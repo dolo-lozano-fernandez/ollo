@@ -2,7 +2,7 @@ package com.ollo.api.controller;
 
 import com.ollo.api.dto.SensorResponseDto;
 import com.ollo.api.exception.ResourceNotFoundException;
-import com.ollo.api.service.SensorServiceImpl;
+import com.ollo.api.service.SensorService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -18,10 +18,10 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/sensors")
 public class SensorController {
-    private final SensorServiceImpl sensorServiceImp;
+    private final SensorService sensorService;
 
-    public SensorController(SensorServiceImpl sensorServiceImp){
-        this.sensorServiceImp = sensorServiceImp;
+    public SensorController(SensorService sensorService){
+        this.sensorService = sensorService;
     }
 
 
@@ -34,7 +34,7 @@ public class SensorController {
      */
     @GetMapping
     public ResponseEntity<List<SensorResponseDto>> getAllSensors(){
-        List<SensorResponseDto> sensors = sensorServiceImp.getAllSensors();
+        List<SensorResponseDto> sensors = sensorService.getAllSensors();
 
         return ResponseEntity.ok(sensors);
     }
@@ -51,7 +51,7 @@ public class SensorController {
      */
      @GetMapping("/{id}")
     public ResponseEntity<SensorResponseDto> getSensorById(@PathVariable("id") Integer id){
-        SensorResponseDto sensors = sensorServiceImp.getSensorById(id);
+        SensorResponseDto sensors = sensorService.getSensorById(id);
 
         return ResponseEntity.ok(sensors);
     }

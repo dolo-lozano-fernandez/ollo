@@ -7,5 +7,13 @@ import java.util.Optional;
 
 /** Repositorio JPA de {@link Device}. */
 public interface DeviceRepository extends JpaRepository<Device,Integer> {
+
+        /**
+     * Busca un dispositivo por su código único (el que viene en el
+     * mensaje MQTT).
+     *
+     * @param code código del dispositivo.
+     * @return el dispositivo o vacío si no existe.
+     */
     Optional<Device> findByCode(String code);
 }

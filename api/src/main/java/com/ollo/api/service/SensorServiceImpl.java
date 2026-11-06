@@ -30,7 +30,7 @@ public class SensorServiceImpl implements SensorService {
     @Override
     @Transactional(readOnly = true)
     public List<SensorResponseDto> getAllSensors(){
-       List<Sensor> sensors =  sensorRepository.findAll();
+       List<Sensor> sensors =  sensorRepository.findByActiveTrueOrderByTagAsc();
         List<SensorResponseDto>  sensorsResponse = new ArrayList<>();
        for(Sensor sensor : sensors){
         sensorsResponse.add(sensorMapper.toResponseDto(sensor));
