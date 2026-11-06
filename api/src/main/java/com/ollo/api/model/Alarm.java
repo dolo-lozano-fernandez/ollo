@@ -1,9 +1,19 @@
 package com.ollo.api.model;
 
-import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 import java.time.Instant;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "alarm")
@@ -66,6 +76,19 @@ public class Alarm {
         this.acknowledgedBy = acknowledgedBy;
     }
 
+    
+
+    public Alarm(Sensor sensor, LimitType limitType, AlarmPriority priority, String message, BigDecimal triggerValue,
+            BigDecimal limitValue, Instant raisedAt) {
+        this.sensor = sensor;
+        this.limitType = limitType;
+        this.priority = priority;
+        this.message = message;
+        this.triggerValue = triggerValue;
+        this.limitValue = limitValue;
+        this.raisedAt = raisedAt;
+    }
+
     public Long getId() {
         return id;
     }
@@ -76,10 +99,6 @@ public class Alarm {
 
     public AppUser getAcknowledgedBy() {
         return acknowledgedBy;
-    }
-
-    public void setAcknowledgedBy(AppUser acknowledgedBy) {
-        this.acknowledgedBy = acknowledgedBy;
     }
 
     public LimitType getLimitType() {
@@ -114,15 +133,23 @@ public class Alarm {
         return acknowledgedAt;
     }
 
-    public void setAcknowledgedAt(Instant acknowledgedAt) {
-        this.acknowledgedAt = acknowledgedAt;
-    }
-
     public String getAckComment() {
         return ackComment;
     }
 
-    public void setAckComment(String ackComment) {
-        this.ackComment = ackComment;
+
+    public void clear(Instant moment){
+        if(this.clearedAt == null){
+            this.clearedAt = moment;
+        }
+    }
+
+
+    public void acknowledged(AppUser user, Instant moment, String comment){
+        if(this.acknowledgedAt == null){
+            this.acknowledgedAt = moment;
+            this.acknowledgedBy = user;
+            this.ackComment = comment;
+        }
     }
 }
