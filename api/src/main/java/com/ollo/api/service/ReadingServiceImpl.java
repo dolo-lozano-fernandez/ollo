@@ -4,15 +4,16 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Locale;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.server.ResponseStatusException;
 
 import com.ollo.api.dto.ReadingItemDto;
 import com.ollo.api.dto.ReadingRequestDto;
+import com.ollo.api.exception.ResourceNotFoundException;
 import com.ollo.api.mapper.ReadingMapper;
+import com.ollo.api.model.Alarm;
+import com.ollo.api.model.AlarmPriority;
 import com.ollo.api.model.AlarmState;
 import com.ollo.api.model.Device;
 import com.ollo.api.model.LimitType;
@@ -20,13 +21,11 @@ import com.ollo.api.model.ProcessParameter;
 import com.ollo.api.model.Reading;
 import com.ollo.api.model.ReadingQuality;
 import com.ollo.api.model.Sensor;
-import com.ollo.api.model.Alarm;
-import com.ollo.api.model.AlarmPriority;
+import com.ollo.api.repository.AlarmRepository;
 import com.ollo.api.repository.DeviceRepository;
 import com.ollo.api.repository.ProcessParameterRepository;
 import com.ollo.api.repository.ReadingRepository;
 import com.ollo.api.repository.SensorRepository;
-import com.ollo.api.repository.AlarmRepository;
 
 @Service
 @Validated
@@ -51,21 +50,19 @@ public class ReadingServiceImpl implements ReadingService {
         this.alarmRepository = alarmRepository;
     }
 
-    @Transactional(readOnly=true)
+    @Transactional()
     @Override
     public void ingest(ReadingRequestDto dto) {
         Device device = deviceRepository.findByCode(dto.getDevice())
                 .orElse(null);
         if (device == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Unknown device: " + dto.getDevice());
+            throw new ResourceNotFoundException("Unknown device: " + dto.getDevice());
         }
 
         Reading ftReading = null;
         for (ReadingItemDto item : dto.getReadings()) {
             Sensor sensor = sensorRepository.findByDeviceAndTag(device, item.getTag())
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.NOT_FOUND,
+                    .orElseThrow(() -> new ResourceNotFoundException(
                             "Unknown sensor " + item.getTag() + " for device " + dto.getDevice()));
 
             ReadingQuality quality = qualityOf(sensor, BigDecimal.valueOf(item.getValue()));
@@ -99,9 +96,9 @@ public class ReadingServiceImpl implements ReadingService {
 
     private void calculateHoldingTime(Device device, Reading ftReading) {
         ProcessParameter param = parameterRepository.findByDeviceAndParamKey(device, "holding_tube_volume").orElse(null);
-        BigDecimal holdingTime = null;
+        BigDecimal holdingTime;
         if (param == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Maintenance tube volume parameter not found for device");
+            throw new ResourceNotFoundException("Maintenance tube volume parameter not found for device");
 
         }
 
@@ -110,8 +107,7 @@ public class ReadingServiceImpl implements ReadingService {
         Sensor rtSensor = sensorRepository.findByDeviceAndTag(device, "RT-101").orElse(null);
 
         if (rtSensor == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Sensor RT-101 not found for device");
-
+            throw new ResourceNotFoundException("Sensor RT-101 not found for device");
         }
 
         Reading rtReading = new Reading(rtSensor, holdingTime, ftReading.getQuality(), ftReading.getMeasuredAt());

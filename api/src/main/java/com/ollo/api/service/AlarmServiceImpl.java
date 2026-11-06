@@ -1,5 +1,6 @@
 package com.ollo.api.service;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,38 +8,62 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ollo.api.dto.PendingAlarmResponseDto;
+import com.ollo.api.exception.ResourceNotFoundException;
 import com.ollo.api.mapper.PendingAlarmMapper;
+import com.ollo.api.model.Alarm;
+import com.ollo.api.model.AppUser;
 import com.ollo.api.model.PendingAlarm;
+import com.ollo.api.repository.AlarmRepository;
+import com.ollo.api.repository.AppUserRepository;
 import com.ollo.api.repository.PendingAlarmRepository;
 
+@Service
+public class AlarmServiceImpl implements AlarmService {
 
+    private final PendingAlarmRepository pendingAlarmRepository;
+    private final PendingAlarmMapper pendingAlarmMapper;
+    private final AlarmRepository alarmRepository;
+    private final AppUserRepository appUserRepository;
 
-@Service 
-public class AlarmServiceImpl implements AlarmService{
-    private  final PendingAlarmRepository pendingAlarmRepository;
-     private  final PendingAlarmMapper pendingAlarmMapper;
-
-
-     public AlarmServiceImpl(PendingAlarmRepository pendingAlarmRepository, PendingAlarmMapper pendingAlarmMapper) {
+    public AlarmServiceImpl(PendingAlarmRepository pendingAlarmRepository, AppUserRepository appUserRepository, AlarmRepository alarmRepository, PendingAlarmMapper pendingAlarmMapper) {
         this.pendingAlarmRepository = pendingAlarmRepository;
         this.pendingAlarmMapper = pendingAlarmMapper;
-     }
-
-
-
-     @Transactional(readOnly = true)
-     @Override
-    public List<PendingAlarmResponseDto> findPending(){
-      List<PendingAlarm> pendingAlarmList = pendingAlarmRepository.findAllByOrderByRaisedAtDesc();
-        List<PendingAlarmResponseDto> pendingAlarmResponseDtoList= new ArrayList<>();
-      for(PendingAlarm pendingAlarm :pendingAlarmList){
-        
-        pendingAlarmResponseDtoList.add(pendingAlarmMapper.toDto(pendingAlarm));
-      }
-    
-    
-    return pendingAlarmResponseDtoList;
+        this.appUserRepository = appUserRepository;
+        this.alarmRepository = alarmRepository;
     }
 
+    @Transactional(readOnly = true)
+    @Override
+    public List<PendingAlarmResponseDto> findPending() {
+        List<PendingAlarm> pendingAlarmList = pendingAlarmRepository.findAllByOrderByRaisedAtDesc();
+        List<PendingAlarmResponseDto> pendingAlarmResponseDtoList = new ArrayList<>();
+        for (PendingAlarm pendingAlarm : pendingAlarmList) {
+
+            pendingAlarmResponseDtoList.add(pendingAlarmMapper.toDto(pendingAlarm));
+        }
+
+        return pendingAlarmResponseDtoList;
+    }
+
+    @Override
+    @Transactional
+    public void acknowledge(Long id, String comment) {
+
+        Alarm alarm = alarmRepository.findById(id).orElse(null);
+
+        if (alarm == null) {
+            throw new ResourceNotFoundException("Alarm not found");
+
+        }
+
+        AppUser admin = appUserRepository.findByUserName("admin").orElse(null);
+
+        if (admin == null) {
+            throw new ResourceNotFoundException("Admin user not found");
+
+        }
+        alarm.acknowledge(admin, Instant.now(), comment);
+        alarmRepository.save(alarm);
+    }
 
 }

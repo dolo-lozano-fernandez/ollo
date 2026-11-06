@@ -18,6 +18,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "alarm")
 public class Alarm {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -75,8 +76,6 @@ public class Alarm {
         this.raisedAt = raisedAt;
         this.acknowledgedBy = acknowledgedBy;
     }
-
-    
 
     public Alarm(Sensor sensor, LimitType limitType, AlarmPriority priority, String message, BigDecimal triggerValue,
             BigDecimal limitValue, Instant raisedAt) {
@@ -137,16 +136,14 @@ public class Alarm {
         return ackComment;
     }
 
-
-    public void clear(Instant moment){
-        if(this.clearedAt == null){
+    public void clear(Instant moment) {
+        if (this.clearedAt == null) {
             this.clearedAt = moment;
         }
     }
 
-
-    public void acknowledged(AppUser user, Instant moment, String comment){
-        if(this.acknowledgedAt == null){
+    public void acknowledge(AppUser user, Instant moment, String comment) {
+        if (this.acknowledgedAt == null) {
             this.acknowledgedAt = moment;
             this.acknowledgedBy = user;
             this.ackComment = comment;
