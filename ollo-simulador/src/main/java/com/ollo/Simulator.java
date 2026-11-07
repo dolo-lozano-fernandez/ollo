@@ -66,8 +66,8 @@ public class Simulator {
         }));
         while (true) {
 
-            double tt = vary(73.5, 0.1);
-            double pt = vary(3, 0.02);
+            double tt = vary(71.5, 0.1);
+            double pt = vary(3.8, 0.02);
             double ft = vary(12.6, 0.1);
 
             String timestamp = Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();

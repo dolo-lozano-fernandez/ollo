@@ -213,6 +213,14 @@ public class ReadingServiceImpl implements ReadingService {
                 Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, message, reading.getMeasuredValue(), limit, reading.getMeasuredAt());
                 alarmRepository.save(newAlarm);
 
+            }else{
+                if (alarm.getLimitType() != toLimitType(alarmState)) {
+                    alarm.clear(reading.getMeasuredAt());
+                    alarmRepository.save(alarm);
+                    String message = buildMessage(sensor, toLimitType(alarmState),limit);
+                    Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, message, reading.getMeasuredValue(), limit, reading.getMeasuredAt());
+                    alarmRepository.save(newAlarm);
+                }
             }
         }
     }
