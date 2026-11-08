@@ -1,0 +1,46 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Estado</th>
+        <th>Prioridad</th>
+        <th>Variable</th>
+        <th>Alarma</th>
+        <th>Valor/Límite</th>
+        <th>Período</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (alarm of alarms(); track alarm.id) {
+        <tr>
+          <td>{{ stateLabels[alarm.state] }}</td>
+          <td>
+            <span
+              class="badge badge-sm uppercase font-semibold"
+              [class]="priorityBadges[alarm.priority]"
+            >
+              {{ priorityLabels[alarm.priority] }}
+            </span>
+          </td>
+          <td>
+            {{ alarm.tag }}
+            <span class="badge badge-outline badge-xs ml-1">{{ alarm.limitType }}</span>
+          </td>
+          <td>{{ alarm.message }}</td>
+          <td>
+            {{ alarm.triggerValue | number: '1.1-1' }} {{ alarm.unit }} /
+            {{ alarm.limitValue | number: '1.0-1' }} {{ alarm.unit }}
+          </td>
+          <td>
+            {{ alarm.raisedAt | date: 'HH:mm:ss' }} —
+            @if (alarm.clearedAt) {
+              {{ alarm.clearedAt | date: 'HH:mm:ss' }}
+            } @else {
+              en curso
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
