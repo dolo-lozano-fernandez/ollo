@@ -31,12 +31,12 @@ public class AppUser {
     protected AppUser() {
     }
 
-    public AppUser(String userName, String passwordHash, String fullName, UserRole role, boolean active) {
+    public AppUser(String userName, String passwordHash, String fullName, UserRole role) {
         this.userName = userName;
         this.passwordHash = passwordHash;
         this.fullName = fullName;
         this.role = role;
-        this.active = active;
+        this.active = true;
     }
 
     public Integer getId() {

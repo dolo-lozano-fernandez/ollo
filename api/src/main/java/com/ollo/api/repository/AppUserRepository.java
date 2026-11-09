@@ -2,10 +2,10 @@ package com.ollo.api.repository;
 
 import java.util.Optional;
 
-import com.ollo.api.model.AppUser;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import com.ollo.api.model.AppUser;
 
 /** Repositorio JPA de {@link AppUser}. */
 @Repository
@@ -18,5 +18,6 @@ public interface AppUserRepository extends JpaRepository<AppUser,Integer> {
      * @return el usuario o vacío si no existe.
      */
  Optional<AppUser> findByUserName(String username);
+
 
 }

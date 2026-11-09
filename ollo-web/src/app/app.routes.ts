@@ -9,7 +9,7 @@ export const routes: Routes = [
     component: Layout,
     children: [
       { path: '', component: Home },
-      {path:'alarmas', component: Alarms}
+      { path: 'alarmas', component: Alarms },
       // en el futuro: { path: 'alarmas', component: Alarmas }, etc.
     ],
   },
