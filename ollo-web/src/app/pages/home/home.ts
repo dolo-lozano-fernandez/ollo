@@ -2,8 +2,9 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { LatestReading } from '../../models/latest-reading.model';
 import { VariableCard } from '../../components/variable-card/variable-card';
 import { ReadingsService } from '../../services/readingService';
-import { switchMap, timer } from 'rxjs';
+import { of, switchMap, timer } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { MOCK_LATEST_READINGS } from '../../mocks/latest-readings.mock';
 
 @Component({
   selector: 'app-home',
@@ -15,7 +16,8 @@ export class Home {
   private readingsService = inject(ReadingsService);
   readings = toSignal(
     timer(0, 1000).pipe(
-      switchMap(() => this.readingsService.getLatest())
+      // switchMap(() => this.readingsService.getLatest())
+     switchMap(()=>of(MOCK_LATEST_READINGS))
     ),
     { initialValue: [] as LatestReading[] }
   );

@@ -1,6 +1,7 @@
 export type SensorType = 'TEMPERATURE' | 'PRESSURE' | 'FLOW' | 'TIME';
 export type SensorSource = 'MEASURED' | 'CALCULATED';
 export type ReadingQuality = 'GOOD' | 'UNCERTAIN' | 'BAD';
+export type AlarmState = 'NORMAL' | 'LOW' | 'LOW_LOW' | 'HIGH' | 'HIGH_HIGH';
 
 export interface LatestReading {
   sensorId: number;
@@ -11,7 +12,8 @@ export interface LatestReading {
   unit: string;
   deviceCode: string;
   online: boolean;
-  measuredValue: number;
-  quality: ReadingQuality;
-  measuredAt: string;
+  measuredValue: number | null;
+  quality: ReadingQuality | null;
+  measuredAt: string | null;
+  alarmState: AlarmState | null;
 }

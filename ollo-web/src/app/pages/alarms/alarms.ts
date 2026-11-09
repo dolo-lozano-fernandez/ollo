@@ -25,4 +25,5 @@ export class Alarms {
   protected readonly priorityLabels = ALARM_PRIORITY_LABELS;
   protected readonly priorityBadges = ALARM_PRIORITY_BADGES;
 
+
 }
