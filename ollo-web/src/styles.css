@@ -1,32 +1,33 @@
 /* You can add global styles to this file, and also import other style files */
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
 @plugin "daisyui";
 @plugin "daisyui/theme" {
-  name: "ollo";
+  name: 'ollo';
   default: true;
   prefersdark: true;
   color-scheme: dark;
 
   --color-base-100: #071226;
-  --color-base-200: #0F1A31;
-  --color-base-300: #1C2741;
-  --color-base-content: #E6EDF7;
-  --color-primary: #5EEAD4;
-  --color-primary-content: #062A26;
-  --color-secondary: #A78BFA;
-  --color-secondary-content: #1A1033;
-  --color-accent: #22D3EE;
-  --color-accent-content: #052A33;
-  --color-neutral: #16213A;
-  --color-neutral-content: #E6EDF7;
-  --color-info: #60A5FA;
-  --color-info-content: #04152E;
-  --color-success: #34D399;
-  --color-success-content: #052E1F;
-  --color-warning: #FACC15;
-  --color-warning-content: #1F1A05;
-  --color-error: #F87171;
-  --color-error-content: #1F0707;
+  --color-base-200: #0f1a31;
+  --color-base-300: #1c2741;
+  --color-base-content: #e6edf7;
+  --color-primary: #5eead4;
+  --color-primary-content: #062a26;
+  --color-secondary: #a78bfa;
+  --color-secondary-content: #1a1033;
+  --color-accent: #22d3ee;
+  --color-accent-content: #052a33;
+  --color-neutral: #16213a;
+  --color-neutral-content: #e6edf7;
+  --color-info: #60a5fa;
+  --color-info-content: #04152e;
+  --color-success: #34d399;
+  --color-success-content: #052e1f;
+  --color-warning: #facc15;
+  --color-warning-content: #1f1a05;
+  --color-error: #f87171;
+  --color-error-content: #1f0707;
 
   --radius-selector: 0.5rem;
   --radius-field: 0.625rem;
@@ -39,6 +40,5 @@
 }
 
 @theme {
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
 }
