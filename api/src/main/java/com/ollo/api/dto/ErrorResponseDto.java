@@ -1,27 +1,27 @@
 package com.ollo.api.dto;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+
 
 /**
- * Cuerpo estándar de las respuestas de error de la API. Agrupa el
- * tipo de error, el mensaje, el código HTTP y el momento en el que
- * se generó.
+ * Cuerpo estándar de las respuestas de error de la API. Agrupa el tipo de
+ * error, el mensaje, el código HTTP y el momento en el que se generó.
  */
 public class ErrorResponseDto {
 
-   private  LocalDateTime timestamp;
-   private  int status;
-   private  String error;
-   private  String message;
+    private final Instant timestamp;
+    private final int status;
+    private final String error;
+    private final String message;
 
-    public ErrorResponseDto(String error, String message, int status, LocalDateTime timestamp) {
+    public ErrorResponseDto(String error, String message, int status, Instant timestamp) {
         this.error = error;
         this.message = message;
         this.status = status;
         this.timestamp = timestamp;
     }
 
-    public LocalDateTime getTimestamp() {
+    public Instant getTimestamp() {
         return timestamp;
     }
 
@@ -33,10 +33,8 @@ public class ErrorResponseDto {
         return error;
     }
 
-
     public String getMessage() {
         return message;
     }
-
 
 }

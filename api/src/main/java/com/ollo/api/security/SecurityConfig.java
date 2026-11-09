@@ -52,10 +52,10 @@ public class SecurityConfig {
 
     @Bean 
     public AuthenticationManager authenticationManager(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder){
-       DaoAuthenticationProvider autenticationProvider = new DaoAuthenticationProvider(userDetailsService);
-       autenticationProvider.setPasswordEncoder(passwordEncoder);
+       DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(userDetailsService);
+       authenticationProvider.setPasswordEncoder(passwordEncoder);
        
-        return  new ProviderManager(autenticationProvider);
+        return  new ProviderManager(authenticationProvider);
     }
 
     @Bean
