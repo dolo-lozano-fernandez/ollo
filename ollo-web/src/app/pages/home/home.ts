@@ -16,11 +16,10 @@ export class Home {
   private readingsService = inject(ReadingsService);
   readings = toSignal(
     timer(0, 1000).pipe(
+      // TODO Eliminar Mock de pruebas
       // switchMap(() => this.readingsService.getLatest())
-     switchMap(()=>of(MOCK_LATEST_READINGS))
+      switchMap(() => of(MOCK_LATEST_READINGS)),
     ),
-    { initialValue: [] as LatestReading[] }
+    { initialValue: [] as LatestReading[] },
   );
-
-
 }
