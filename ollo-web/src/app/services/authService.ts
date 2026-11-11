@@ -15,4 +15,7 @@ export class AuthService {
     return this.http.post<LoginResponse>('/api/auth/login', login).pipe(tap((loginResponse)=>localStorage.setItem('token',loginResponse.token)))
   }
 
+  logout(){
+    localStorage.removeItem('token');
+  }
 }
