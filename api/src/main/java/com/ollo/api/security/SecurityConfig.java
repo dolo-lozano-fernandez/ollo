@@ -30,7 +30,7 @@ public class SecurityConfig {
 
     public SecurityConfig(@Value("${ollo.jwt.secret}") String jwtSecret) {
 
-        byte[] keyBytes = Base64.getDecoder().decode(jwtSecret);
+        byte[] keyBytes = Base64.getDecoder().decode(jwtSecret.trim());
 
         this.secretKey = new SecretKeySpec(keyBytes, "HmacSHA256");
     }
