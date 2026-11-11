@@ -49,8 +49,36 @@ public class LatestReading {
     @Column(name = "measured_at")
     private Instant measuredAt;
 
+    @Column(name = "limit_ll")
+    private BigDecimal limitLl;
+
+    @Column(name = "limit_l")
+    private BigDecimal limitL;
+
+    @Column(name = "limit_h")
+    private BigDecimal limitH;
+
+    @Column(name = "limit_hh")
+    private BigDecimal limitHh;
+
 
     public LatestReading() {
+    }
+
+    public BigDecimal getLimitLl() {
+        return limitLl;
+    }
+
+    public BigDecimal getLimitL() {
+        return limitL;
+    }
+
+    public BigDecimal getLimitH() {
+        return limitH;
+    }
+
+    public BigDecimal getLimitHh() {
+        return limitHh;
     }
 
     public Long getSensorId() {

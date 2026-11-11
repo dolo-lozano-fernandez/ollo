@@ -2,7 +2,9 @@ package com.ollo.api.service;
 
 import com.ollo.api.dto.LatestReadingResponseDto;
 import com.ollo.api.mapper.LatestReadingMapper;
+import com.ollo.api.model.AlarmState;
 import com.ollo.api.model.LatestReading;
+import com.ollo.api.model.ReadingQuality;
 import com.ollo.api.repository.LatestReadingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,7 +33,14 @@ public class LatestReadingServiceImpl implements LatestReadingService {
        List<LatestReading> readings = latestReadingRepository.findAllByOrderByTagAsc();
         List<LatestReadingResponseDto> readingsDto = new ArrayList<>();
        for(LatestReading reading : readings){
-            LatestReadingResponseDto dto = latestReadingMapper.toDto(reading);
+
+           AlarmState alarmState = null;
+           if(!(reading.getQuality()== ReadingQuality.BAD || reading.getQuality() == null)){
+               alarmState = AlarmState.evaluate(reading.getMeasuredValue(), reading.getLimitLl(), reading.getLimitL(),reading.getLimitH(),reading.getLimitHh() );
+           }
+
+
+            LatestReadingResponseDto dto = latestReadingMapper.toDto(reading,alarmState);
             readingsDto.add(dto);
 
        }

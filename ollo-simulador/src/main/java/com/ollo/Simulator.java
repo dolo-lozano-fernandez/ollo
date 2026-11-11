@@ -12,14 +12,12 @@ import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
-
 /**
- * Simulador del dispositivo ESP32: publica por MQTT las lecturas de
- * TT-101, PT-101 y FT-101 cada segundo, con pequeñas variaciones
- * aleatorias en torno a un punto de funcionamiento normal (73,5 °C,
- * 3 bar y 12,6 L/min). Sustituye al hardware mientras no está
- * disponible y sirve para forzar escenarios en la demo cambiando los
- * valores base del punto de funcionamiento.
+ * Simulador del dispositivo ESP32: publica por MQTT las lecturas de TT-101,
+ * PT-101 y FT-101 cada segundo, con pequeñas variaciones aleatorias en torno a
+ * un punto de funcionamiento normal (73,5 °C, 3 bar y 12,6 L/min). Sustituye al
+ * hardware mientras no está disponible y sirve para forzar escenarios en la
+ * demo cambiando los valores base del punto de funcionamiento.
  */
 public class Simulator {
 
@@ -42,10 +40,10 @@ public class Simulator {
         }
         """;
 
-            /**
+    /**
      * Punto de entrada del simulador. Conecta con el broker, registra un
-     * shutdown hook para cerrar el cliente al terminar, y entra en un
-     * bucle infinito que publica una lectura cada segundo con QoS 1.
+     * shutdown hook para cerrar el cliente al terminar, y entra en un bucle
+     * infinito que publica una lectura cada segundo con QoS 1.
      */
     public static void main(String[] args) throws Exception {
         MqttClient client = new MqttClient(BROKER_URL, CLIENT_ID, new MemoryPersistence());
@@ -53,23 +51,23 @@ public class Simulator {
         options.setAutomaticReconnect(true);
         options.setCleanSession(true);
         client.connect(options);
-        Runtime.getRuntime().addShutdownHook(new Thread(()->{
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try {
-                if(client.isConnected()){
+                if (client.isConnected()) {
                     client.disconnect();
                 }
                 client.close();
                 System.out.println("MQTT client close cleanly");
             } catch (MqttException e) {
-              System.err.println("Error closing MQTT client: " + e.getMessage());
+                System.err.println("Error closing MQTT client: " + e.getMessage());
             }
         }));
         while (true) {
 
-            double tt = vary(71.5, 0.1);
-            double pt = vary(3.8, 0.02);
-            double ft = vary(12.6, 0.1);
-
+            double tt = vary(73.5, 0.1);   
+            double pt = vary(3.0, 0.02); 
+            double ft = vary(15.0, 0.1);  
+            
             String timestamp = Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();
             String json = String.format(Locale.ROOT, JSON_TEMPLATE, DEVICE, timestamp, tt, pt, ft);
 
@@ -82,17 +80,16 @@ public class Simulator {
 
         }
     }
-    
 
-        /**
-     * Devuelve un valor cercano al punto de funcionamiento con una
-     * variación aleatoria uniforme. Simula el ruido natural de un sensor
-     * sin provocar cruces de límite.
+    /**
+     * Devuelve un valor cercano al punto de funcionamiento con una variación
+     * aleatoria uniforme. Simula el ruido natural de un sensor sin provocar
+     * cruces de límite.
      *
-     * @param normal       valor central (punto de funcionamiento).
+     * @param normal valor central (punto de funcionamiento).
      * @param maxVariation amplitud máxima de la desviación.
      * @return un número entre {@code normal - maxVariation} y
-     *         {@code normal + maxVariation}.
+     * {@code normal + maxVariation}.
      */
     private static double vary(double normal, double maxVariation) {
         return normal + (RANDOM.nextDouble() * 2 - 1) * maxVariation;

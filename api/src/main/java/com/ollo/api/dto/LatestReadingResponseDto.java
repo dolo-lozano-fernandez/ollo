@@ -1,5 +1,6 @@
 package com.ollo.api.dto;
 
+import com.ollo.api.model.AlarmState;
 import com.ollo.api.model.ReadingQuality;
 import com.ollo.api.model.SensorSource;
 import com.ollo.api.model.SensorType;
@@ -21,6 +22,7 @@ public class LatestReadingResponseDto {
      private BigDecimal measuredValue;
     private ReadingQuality quality;
     private Instant measuredAt;
+    private AlarmState alarmState;
 
 
     public Long getSensorId() { return sensorId; }
@@ -55,4 +57,12 @@ public class LatestReadingResponseDto {
 
     public Instant getMeasuredAt() { return measuredAt; }
     public void setMeasuredAt(Instant measuredAt) { this.measuredAt = measuredAt; }
+
+    public AlarmState getAlarmState() {
+        return alarmState;
+    }
+
+    public void setAlarmState(AlarmState alarmState) {
+        this.alarmState = alarmState;
+    }
 }

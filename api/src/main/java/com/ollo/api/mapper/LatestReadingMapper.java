@@ -1,6 +1,7 @@
 package com.ollo.api.mapper;
 
 import com.ollo.api.dto.LatestReadingResponseDto;
+import com.ollo.api.model.AlarmState;
 import com.ollo.api.model.LatestReading; // Importa tu entidad con su nombre correcto
 import org.springframework.stereotype.Component;
 
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class LatestReadingMapper {
 
-    public LatestReadingResponseDto toDto(LatestReading entity) {
+    public LatestReadingResponseDto toDto(LatestReading entity, AlarmState alarmState) {
         if (entity == null) {
             return null;
         }
@@ -30,7 +31,7 @@ public class LatestReadingMapper {
         dto.setMeasuredValue(entity.getMeasuredValue());
         dto.setQuality(entity.getQuality());
         dto.setMeasuredAt(entity.getMeasuredAt());
-
+        dto.setAlarmState(alarmState);
         return dto;
     }
 }

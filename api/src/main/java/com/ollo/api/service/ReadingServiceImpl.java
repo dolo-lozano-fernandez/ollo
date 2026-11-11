@@ -177,7 +177,7 @@ public class ReadingServiceImpl implements ReadingService {
             return;
         }
         Sensor sensor = reading.getSensor();
-        AlarmState alarmState = AlarmState.evaluate(reading.getMeasuredValue(), reading.getSensor());
+        AlarmState alarmState = AlarmState.evaluate(reading.getMeasuredValue(), sensor.getLimitLl(), sensor.getLimitL(), sensor.getLimitH(), sensor.getLimitHh());
         AlarmPriority alarmPriority = null;
         BigDecimal limit = null;
 
