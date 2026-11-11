@@ -13,9 +13,9 @@ export const routes: Routes = [
   {
     path: '',
     component: Layout,
-    canActivate:[authGuard],
+    canActivate: [authGuard],
     children: [
-      { path: 'home', component: Home },
+      { path: '', component: Home },
       { path: 'alarmas', component: Alarms },
       // en el futuro: { path: 'alarmas', component: Alarmas }, etc.
     ],
