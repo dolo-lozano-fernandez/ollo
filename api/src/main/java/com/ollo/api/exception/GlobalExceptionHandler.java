@@ -9,8 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
 
-
-import javax.naming.AuthenticationException;
+import org.springframework.security.core.AuthenticationException;
 
 
 /**
