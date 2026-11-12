@@ -3,14 +3,15 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PendingAlarm } from '../models/pending-alarm.model';
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class AlarmService {
+  private http = inject(HttpClient);
 
-  private http = inject(HttpClient)
+  getPending(): Observable<PendingAlarm[]> {
+    return this.http.get<PendingAlarm[]>('/api/alarms/pending');
+  }
 
-getPending():Observable<PendingAlarm[]>{
-  return this.http.get<PendingAlarm[]>('/api/alarms/pending');
-}
-
-
+  acknowledge(id: number):Observable<void> {
+    return this.http.post<void>(`/api/alarms/${id}/acknowledge`, {});
+  }
 }

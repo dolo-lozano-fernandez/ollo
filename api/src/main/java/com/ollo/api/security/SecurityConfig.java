@@ -66,8 +66,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/login").permitAll()
                 .requestMatchers("/api/auth/**").authenticated()
-                //    TODO requiere autentificacion
-                .requestMatchers("/api/**").permitAll()
+                .requestMatchers("/api/**").authenticated()
                 .requestMatchers("/error").permitAll()
                 .anyRequest().authenticated());
 

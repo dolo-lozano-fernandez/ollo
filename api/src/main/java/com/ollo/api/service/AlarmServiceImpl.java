@@ -56,7 +56,7 @@ public class AlarmServiceImpl implements AlarmService {
 
     @Override
     @Transactional
-    public void acknowledge(Long id, String comment) {
+    public void acknowledge(Long id, String comment, String username) {
 
         Alarm alarm = alarmRepository.findById(id).orElse(null);
 
@@ -65,13 +65,13 @@ public class AlarmServiceImpl implements AlarmService {
 
         }
 
-        AppUser admin = appUserRepository.findByUserName("admin").orElse(null);
+        AppUser user = appUserRepository.findByUserName(username).orElse(null);
 
-        if (admin == null) {
-            throw new ResourceNotFoundException("Admin user not found");
+        if (user == null) {
+            throw new ResourceNotFoundException( "User not found");
 
         }
-        alarm.acknowledge(admin, Instant.now(), comment);
+        alarm.acknowledge(user, Instant.now(), comment);
         alarmRepository.save(alarm);
     }
 

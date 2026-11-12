@@ -3,6 +3,7 @@ package com.ollo.api.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -64,8 +65,9 @@ public class AlarmController {
      *         existen.
      */
     @PostMapping("/{id}/acknowledge")
-    public ResponseEntity<Void> acknowledge(@PathVariable Long id, @RequestBody @Valid AcknowledgeAlarmRequestDto dto){
-        alarmService.acknowledge(id, dto.getComment());
+    public ResponseEntity<Void> acknowledge(@PathVariable Long id, @RequestBody @Valid AcknowledgeAlarmRequestDto dto,Authentication authentication){
+        
+        alarmService.acknowledge(id, dto.getComment(),authentication.getName());
         return ResponseEntity.noContent().build();
 
     }

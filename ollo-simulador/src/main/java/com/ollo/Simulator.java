@@ -64,10 +64,10 @@ public class Simulator {
         }));
         while (true) {
 
-            double tt = vary(73.5, 0.1);   
-            double pt = vary(3.0, 0.02); 
-            double ft = vary(15.0, 0.1);  
-            
+            double tt = vary(73.5, 0.1);
+            double pt = vary(3.0, 0.02);
+            double ft = vary(15.0, 0.1);
+
             String timestamp = Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();
             String json = String.format(Locale.ROOT, JSON_TEMPLATE, DEVICE, timestamp, tt, pt, ft);
 

@@ -1,3 +1,22 @@
+<div class="flex justify-between items-end">
+  <div>
+    <p class="text-xs uppercase tracking-wide text-primary">GESTIÓN DE ALARMAS</p>
+    <h1 class="text-2xl font-bold">Alarmas</h1>
+  </div>
+  <div class="grid grid-flow-col auto-cols-fr gap-3">
+    <app-stat-card
+      title="Activas"
+      [value]="activeCount()"
+      [tone]="activeCount() > 0 ? 'error' : 'neutral'"
+    ></app-stat-card>
+    <app-stat-card
+      title="Sin reconocer"
+      [value]="unacknowledgedCount()"
+      [tone]="unacknowledgedCount() > 0 ? 'warning' : 'neutral'"
+    ></app-stat-card>
+  </div>
+</div>
+
 <div class="overflow-x-auto">
   <table class="table">
     <thead>
@@ -8,6 +27,7 @@
         <th>Alarma</th>
         <th>Valor/Límite</th>
         <th>Período</th>
+        <th>Acción</th>
       </tr>
     </thead>
     <tbody>
@@ -39,9 +59,16 @@
               en curso
             }
           </td>
+          <td>
+            @if (
+              alarm.state === 'ACTIVE_UNACKNOWLEDGED' || alarm.state === 'CLEARED_UNACKNOWLEDGED'
+            ) {
+              <button class="btn btn-sm btn-outline" (click)="onAcknowledge(alarm.id)">
+                Reconocer
+              </button>
+            }
+          </td>
         </tr>
-
-      <button>RECONOCER</button>
       }
     </tbody>
   </table>

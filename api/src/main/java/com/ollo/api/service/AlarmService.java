@@ -34,5 +34,5 @@ public interface AlarmService {
      *         administrador no existen.
      */
 
-    void acknowledge(Long id, String comment);
+    void acknowledge(Long id, String comment,String username);
 }
