@@ -1,0 +1,90 @@
+<main class="flex min-h-screen flex-col bg-base-100">
+  <header class="px-8 py-6">
+    <app-logo class="h-9 text-primary" />
+  </header>
+
+  <section
+    class="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-8 px-6 pb-16 text-center"
+  >
+    <!-- 401: el 0 es el ojo de OLLO, cerrado (sesión cerrada) -->
+    <div
+      aria-hidden="true"
+      class="flex items-center gap-1 text-[7.5rem] font-extrabold leading-none tabular-nums md:text-[12.5rem]"
+    >
+      <span>4</span>
+      <svg
+        viewBox="0 0 56 56"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-[0.85em] text-primary"
+      >
+        <circle cx="28" cy="28" r="20" stroke-width="8.5" />
+        <path d="M17 27 Q28 37 39 27" stroke-width="3.5" />
+        <path d="M21.4 30.2 L19.4 34.6" stroke-width="2.5" />
+        <path d="M28 32 L28 37" stroke-width="2.5" />
+        <path d="M34.6 30.2 L36.6 34.6" stroke-width="2.5" />
+      </svg>
+      <span>1</span>
+    </div>
+
+    <div class="flex flex-col items-center gap-3">
+      <p class="text-sm font-semibold tracking-[0.14em] text-primary">
+        ERROR 401 · SESIÓN NO VÁLIDA
+      </p>
+      <h1 class="text-4xl font-bold text-balance">Tu sesión ha caducado</h1>
+      <p class="text-lg text-pretty text-base-content/70">
+        Por seguridad, cada sesión dura un turno (8 horas). Vuelve a entrar con tu usuario de planta
+        para seguir supervisando.
+      </p>
+    </div>
+
+    <a routerLink="/login" class="btn btn-primary btn-lg">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-6"
+      >
+        <path
+          d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25"
+        />
+      </svg>
+      Volver a entrar
+    </a>
+
+    <div
+      class="flex max-w-md items-start gap-3 rounded-box border border-base-300 bg-base-200 p-4 text-left"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="mt-0.5 size-6 shrink-0 text-primary"
+      >
+        <path
+          d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"
+        />
+        <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+      </svg>
+      <p class="text-sm text-base-content/80">
+        <strong class="font-semibold text-base-content">OLLO sigue vigilando el proceso.</strong>
+        Solo se ha cerrado tu sesión: las lecturas y las alarmas se siguen registrando aunque no
+        haya nadie conectado.
+      </p>
+    </div>
+
+    <p class="text-sm text-base-content/60">
+      ¿No puedes entrar? Avisa al administrador de OLLO de tu planta.
+    </p>
+  </section>
+</main>
