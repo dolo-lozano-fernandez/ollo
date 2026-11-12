@@ -24,7 +24,6 @@
         <th>Estado</th>
         <th>Prioridad</th>
         <th>Variable</th>
-        <th>Alarma</th>
         <th>Valor/Límite</th>
         <th>Período</th>
         <th>Acción</th>
@@ -43,18 +42,21 @@
             </span>
           </td>
           <td>
-            {{ alarm.tag }}
-            <span class="badge badge-outline badge-xs ml-1">{{ alarm.limitType }}</span>
+            <div>
+              {{ alarm.tag }}
+              <span class="badge badge-outline badge-xs ml-1">{{ alarm.limitType }}</span>
+            </div>
+            <p class="text-xs opacity-70">{{ alarm.sensorName }}</p>
           </td>
-          <td>{{ alarm.message }}</td>
-          <td>
-            {{ alarm.triggerValue | number: '1.1-1' }} {{ alarm.unit }} /
-            {{ alarm.limitValue | number: '1.0-1' }} {{ alarm.unit }}
+          <td class="whitespace-nowrap">
+            {{ alarm.triggerValue | number: '1.1-1' }} {{ alarm.unit }} (
+            {{ alarm.limitValue | number: '1.0-1' }} {{ alarm.unit }} )
           </td>
           <td>
-            {{ alarm.raisedAt | date: 'HH:mm:ss' }} —
+            <div class="whitespace-nowrap">{{ alarm.raisedAt | date: 'dd/MM HH:mm:ss' }} -</div>
+
             @if (alarm.clearedAt) {
-              {{ alarm.clearedAt | date: 'HH:mm:ss' }}
+              <div class="whitespace-nowrap">{{ alarm.clearedAt | date: 'dd/MM HH:mm:ss' }}</div>
             } @else {
               en curso
             }
