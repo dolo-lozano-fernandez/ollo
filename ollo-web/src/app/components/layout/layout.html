@@ -47,6 +47,7 @@
   </div>
 
   <div class="navbar-end">
+    <span class="text-sm tabular-nums">{{ now() | date: 'HH:mm:ss' }}</span>
     <button class="btn btn-ghost btn-lg" (click)="onLogout()">
       Cerrar sesión<svg
         xmlns="http://www.w3.org/2000/svg"
