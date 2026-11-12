@@ -1,0 +1,37 @@
+<div class="border-2 border-base-300 rounded-box p-4">
+
+  <div class="flex items-center gap-2">
+    <span class="badge badge-sm font-semibold uppercase" [class]="priorityBadges[alarm().priority]">
+      {{ priorityLabels[alarm().priority] }}
+    </span>
+    <span class="badge badge-outline badge-sm">{{ alarm().limitType }}</span>
+    <span class="text-xs opacity-70">
+      {{ alarm().tag }} · desde {{ alarm().raisedAt | date: 'dd/MM HH:mm:ss' }}
+    </span>
+  </div>
+
+  <h2 class="text-lg font-bold mt-3">{{ alarm().sensorName }}</h2>
+
+
+  <p class="text-xs opacity-70 mt-3">Valor al saltar la alarma</p>
+  <p class="whitespace-nowrap">
+    <span class="text-4xl font-bold tabular-nums">{{
+      alarm().triggerValue | number: '1.1-1'
+    }}</span>
+    <span class="text-lg">{{ alarm().unit }}</span>
+    <span class="text-sm opacity-70 ml-2"
+      >límite {{ alarm().limitValue | number: '1.0-1' }} {{ alarm().unit }}</span
+    >
+  </p>
+
+
+  <p class="text-xs opacity-70 mt-3">Estado</p>
+  <p>{{ stateLabels[alarm().state] }}</p>
+
+  
+  @if (alarm().state === 'ACTIVE_UNACKNOWLEDGED' || alarm().state === 'CLEARED_UNACKNOWLEDGED') {
+    <button class="btn btn-outline w-full mt-4" (click)="acknowledgeAlarm()">
+      Reconocer alarma
+    </button>
+  }
+</div>

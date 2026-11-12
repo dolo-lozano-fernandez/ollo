@@ -17,61 +17,118 @@
   </div>
 </div>
 
-<div class="overflow-x-auto">
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Estado</th>
-        <th>Prioridad</th>
-        <th>Variable</th>
-        <th>Valor/Límite</th>
-        <th>Período</th>
-        <th>Acción</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (alarm of alarms(); track alarm.id) {
-        <tr>
-          <td>{{ stateLabels[alarm.state] }}</td>
-          <td>
-            <span
-              class="badge badge-sm uppercase font-semibold"
-              [class]="priorityBadges[alarm.priority]"
-            >
-              {{ priorityLabels[alarm.priority] }}
-            </span>
-          </td>
-          <td>
-            <div>
-              {{ alarm.tag }}
-              <span class="badge badge-outline badge-xs ml-1">{{ alarm.limitType }}</span>
-            </div>
-            <p class="text-xs opacity-70">{{ alarm.sensorName }}</p>
-          </td>
-          <td class="whitespace-nowrap">
-            {{ alarm.triggerValue | number: '1.1-1' }} {{ alarm.unit }} (
-            {{ alarm.limitValue | number: '1.0-1' }} {{ alarm.unit }} )
-          </td>
-          <td>
-            <div class="whitespace-nowrap">{{ alarm.raisedAt | date: 'dd/MM HH:mm:ss' }} -</div>
+<div class="flex items-center gap-4 mt-6 mb-4">
+  <div class="flex items-center gap-2 opacity-70">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z"
+      />
+    </svg>
+    <span class="text-sm">Filtros</span>
+  </div>
 
-            @if (alarm.clearedAt) {
-              <div class="whitespace-nowrap">{{ alarm.clearedAt | date: 'dd/MM HH:mm:ss' }}</div>
-            } @else {
-              en curso
-            }
-          </td>
-          <td>
-            @if (
-              alarm.state === 'ACTIVE_UNACKNOWLEDGED' || alarm.state === 'CLEARED_UNACKNOWLEDGED'
-            ) {
-              <button class="btn btn-sm btn-outline" (click)="onAcknowledge(alarm.id)">
-                Reconocer
-              </button>
-            }
-          </td>
-        </tr>
+  <label class="flex items-center gap-2">
+    <span class="text-sm opacity-70">Variable</span>
+    <select
+      #variableSelect
+      class="select select-sm w-40"
+      (change)="variableFilter.set(variableSelect.value)"
+    >
+      <option value="ALL">Todas</option>
+      @for (tag of variableOptions(); track tag) {
+        <option [value]="tag">{{ tag }}</option>
       }
-    </tbody>
-  </table>
+    </select>
+  </label>
+  <label class="flex items-center gap-2">
+    <span class="text-sm opacity-70">Prioridad</span>
+    <select
+      #prioritySelect
+      class="select select-sm w-40"
+      (change)="onPriorityChange(prioritySelect.value)"
+    >
+      <option value="ALL">Todas</option>
+      <option value="CRITICAL">{{ priorityLabels['CRITICAL'] }}</option>
+      <option value="HIGH">{{ priorityLabels['HIGH'] }}</option>
+      <option value="MEDIUM">{{ priorityLabels['MEDIUM'] }}</option>
+      <option value="LOW">{{ priorityLabels['LOW'] }}</option>
+    </select>
+  </label>
+</div>
+
+<div class="flex gap-4 items-start">
+  <div class="overflow-x-auto flex-1 min-w-0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Estado</th>
+          <th>Prioridad</th>
+          <th>Variable</th>
+          <th>Valor/Límite</th>
+          <th>Período</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (alarm of filteredAlarms(); track alarm.id) {
+          <tr
+            (click)="selectAlarm(alarm.id)"
+            class="cursor-pointer"
+            [class]="{ 'bg-primary/20': selectedId() === alarm.id }"
+          >
+            <td>{{ stateLabels[alarm.state] }}</td>
+            <td>
+              <span
+                class="badge badge-sm uppercase font-semibold"
+                [class]="priorityBadges[alarm.priority]"
+              >
+                {{ priorityLabels[alarm.priority] }}
+              </span>
+            </td>
+            <td>
+              <div>
+                {{ alarm.tag }}
+                <span class="badge badge-outline badge-xs ml-1">{{ alarm.limitType }}</span>
+              </div>
+              <p class="text-xs opacity-70">{{ alarm.sensorName }}</p>
+            </td>
+            <td class="whitespace-nowrap">
+              {{ alarm.triggerValue | number: '1.1-1' }} {{ alarm.unit }} (
+              {{ alarm.limitValue | number: '1.0-1' }} {{ alarm.unit }} )
+            </td>
+            <td>
+              <div class="whitespace-nowrap">{{ alarm.raisedAt | date: 'dd/MM HH:mm:ss' }} -</div>
+
+              @if (alarm.clearedAt) {
+                <div class="whitespace-nowrap">{{ alarm.clearedAt | date: 'dd/MM HH:mm:ss' }}</div>
+              } @else {
+                en curso
+              }
+            </td>
+            <td>
+              @if (
+                alarm.state === 'ACTIVE_UNACKNOWLEDGED' || alarm.state === 'CLEARED_UNACKNOWLEDGED'
+              ) {
+                <button class="btn btn-sm btn-outline" (click)="onAcknowledge(alarm.id)">
+                  Reconocer
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (selectedAlarm(); as alarm) {
+    <app-alarm-detail class="w-96 shrink-0" [alarm]="alarm" (acknowledge)="onAcknowledge($event)" />
+  }
 </div>
