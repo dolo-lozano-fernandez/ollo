@@ -1,7 +1,12 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { PendingAlarm } from '../../models/pending-alarm.model';
-import { ALARM_PRIORITY_BADGES, ALARM_PRIORITY_LABELS, ALARM_STATE_LABELS } from '../../models/alarm-labels';
+import {
+  ALARM_PRIORITY_BADGES,
+  ALARM_PRIORITY_LABELS,
+  ALARM_STATE_LABELS,
+} from '../../models/alarm-labels';
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { ALARM_HELP } from '../../models/alarm-help';
 
 @Component({
   imports: [DatePipe, DecimalPipe],
@@ -12,7 +17,7 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 export class AlarmDetail {
   protected readonly priorityLabels = ALARM_PRIORITY_LABELS;
   protected readonly priorityBadges = ALARM_PRIORITY_BADGES;
-    protected readonly stateLabels = ALARM_STATE_LABELS;
+  protected readonly stateLabels = ALARM_STATE_LABELS;
 
   alarm = input.required<PendingAlarm>();
   acknowledge = output<number>();
@@ -20,4 +25,10 @@ export class AlarmDetail {
   acknowledgeAlarm() {
     this.acknowledge.emit(this.alarm().id);
   }
+
+  help = computed(() => {
+    const alarm = this.alarm();
+    const direction = alarm.limitType.startsWith('L') ? 'LOW' : 'HIGH';
+    return ALARM_HELP[`${alarm.tag}_${direction}`];
+  });
 }

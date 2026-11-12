@@ -1,5 +1,4 @@
 <div class="border-2 border-base-300 rounded-box p-4">
-
   <div class="flex items-center gap-2">
     <span class="badge badge-sm font-semibold uppercase" [class]="priorityBadges[alarm().priority]">
       {{ priorityLabels[alarm().priority] }}
@@ -12,7 +11,6 @@
 
   <h2 class="text-lg font-bold mt-3">{{ alarm().sensorName }}</h2>
 
-
   <p class="text-xs opacity-70 mt-3">Valor al saltar la alarma</p>
   <p class="whitespace-nowrap">
     <span class="text-4xl font-bold tabular-nums">{{
@@ -24,11 +22,20 @@
     >
   </p>
 
-
   <p class="text-xs opacity-70 mt-3">Estado</p>
   <p>{{ stateLabels[alarm().state] }}</p>
+  @if (help(); as help) {
+    <p class="text-xs opacity-70 mt-4">Causa probable</p>
+    <p>{{ help.cause }}</p>
 
-  
+    <p class="text-xs opacity-70 mt-3">Qué hacer</p>
+    <ol class="list-decimal list-inside space-y-1">
+      @for (action of help.actions; track action) {
+        <li>{{ action }}</li>
+      }
+    </ol>
+  }
+
   @if (alarm().state === 'ACTIVE_UNACKNOWLEDGED' || alarm().state === 'CLEARED_UNACKNOWLEDGED') {
     <button class="btn btn-outline w-full mt-4" (click)="acknowledgeAlarm()">
       Reconocer alarma
