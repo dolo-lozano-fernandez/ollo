@@ -4,10 +4,11 @@ import { VariableCard } from '../../components/variable-card/variable-card';
 import { ReadingsService } from '../../services/readingService';
 import { of, switchMap, timer } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { ProcessSynoptic } from '../../components/process-synoptic/process-synoptic';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [VariableCard],
+  imports: [VariableCard, ProcessSynoptic],
   templateUrl: './home.html',
 })
 export class Home {
