@@ -11,9 +11,10 @@ import {
 } from '../../models/alarm-labels';
 import { StatCard } from '../../components/stat-card/stat-card';
 import { AlarmDetail } from '../../components/alarm-detail/alarm-detail';
+import { AcknowledgeDialog } from '../../components/acknowledge-dialog/acknowledge-dialog';
 
 @Component({
-  imports: [DatePipe, DecimalPipe, StatCard, AlarmDetail],
+  imports: [DatePipe, DecimalPipe, StatCard, AlarmDetail, AcknowledgeDialog],
   selector: 'app-alarms',
   styleUrl: './alarms.css',
   templateUrl: './alarms.html',
@@ -47,12 +48,35 @@ export class Alarms {
 
   selectedAlarm = computed(() => this.alarms().find((alarm) => alarm.id === this.selectedId()));
 
-  onAcknowledge(id: number) {
-    this.alarmService.acknowledge(id).subscribe();
+  pendingAckId = signal<number | null>(null);
+
+  requestAcknowledge(id: number) {
+    this.pendingAckId.set(id);
   }
 
   selectAlarm(id: number) {
     this.selectedId.set(id);
+  }
+
+  alarmToAcknowledge = computed(() =>
+    this.alarms().find(
+      (alarm) =>
+        alarm.id === this.pendingAckId() &&
+        (alarm.state === 'ACTIVE_UNACKNOWLEDGED' || alarm.state === 'CLEARED_UNACKNOWLEDGED'),
+    ),
+  );
+
+  cancelAcknowledge() {
+    this.pendingAckId.set(null);
+  }
+
+  confirmAcknowledge(comment: string) {
+    const id = this.pendingAckId();
+    if (id === null) {
+      return;
+    }
+
+    this.alarmService.acknowledge(id, comment).subscribe(() => this.pendingAckId.set(null));
   }
 
   variableFilter = signal('ALL');
@@ -68,8 +92,7 @@ export class Alarms {
 
   variableOptions = computed(() => [...new Set(this.alarms().map((alarm) => alarm.tag))].sort());
 
-onPriorityChange(value: string) {
-  this.priorityFilter.set(value as AlarmPriority | 'ALL');
-}
-
+  onPriorityChange(value: string) {
+    this.priorityFilter.set(value as AlarmPriority | 'ALL');
+  }
 }

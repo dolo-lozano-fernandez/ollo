@@ -118,7 +118,7 @@
               @if (
                 alarm.state === 'ACTIVE_UNACKNOWLEDGED' || alarm.state === 'CLEARED_UNACKNOWLEDGED'
               ) {
-                <button class="btn btn-sm btn-outline" (click)="onAcknowledge(alarm.id)">
+                <button class="btn btn-sm btn-outline" (click)="requestAcknowledge(alarm.id)">
                   Reconocer
                 </button>
               }
@@ -129,6 +129,13 @@
     </table>
   </div>
   @if (selectedAlarm(); as alarm) {
-    <app-alarm-detail class="w-96 shrink-0" [alarm]="alarm" (acknowledge)="onAcknowledge($event)" />
+    <app-alarm-detail
+      class="w-96 shrink-0"
+      [alarm]="alarm"
+      (acknowledge)="requestAcknowledge($event)"
+    />
   }
 </div>
+@if (alarmToAcknowledge(); as alarm) {
+  <app-acknowledge-dialog [alarm]="alarm" (cancelled)="cancelAcknowledge()"  (confirmed)="confirmAcknowledge($event)"/>
+}

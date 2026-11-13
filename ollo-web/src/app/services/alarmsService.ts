@@ -11,7 +11,7 @@ export class AlarmService {
     return this.http.get<PendingAlarm[]>('/api/alarms/pending');
   }
 
-  acknowledge(id: number):Observable<void> {
-    return this.http.post<void>(`/api/alarms/${id}/acknowledge`, {});
+  acknowledge(id: number,comment:string):Observable<void> {
+    return this.http.post<void>(`/api/alarms/${id}/acknowledge`, {comment:comment});
   }
 }

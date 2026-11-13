@@ -71,6 +71,15 @@ public class AlarmServiceImpl implements AlarmService {
             throw new ResourceNotFoundException( "User not found");
 
         }
+
+        if(comment == null || comment.isBlank()){
+            comment = null;
+        }
+
+        if(comment != null){
+           comment= comment.trim();
+        }
+
         alarm.acknowledge(user, Instant.now(), comment);
         alarmRepository.save(alarm);
     }

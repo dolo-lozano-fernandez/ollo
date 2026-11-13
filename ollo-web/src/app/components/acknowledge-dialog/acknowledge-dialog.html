@@ -1,0 +1,29 @@
+<div class="modal modal-open">
+  <div class="modal-box">
+    <h3 class="text-lg font-bold">Reconocer alarma</h3>
+    <div class="my-4">
+      <div>
+        {{ alarm().tag }}
+        <span class="badge badge-outline badge-xs ml-1">{{ alarm().limitType }}</span>
+      </div>
+      <p class="text-xs opacity-70">{{ alarm().sensorName }}</p>
+      <div class="whitespace-nowrap">
+        {{ alarm().triggerValue | number: '1.1-1' }} {{ alarm().unit }} (
+        {{ alarm().limitValue | number: '1.0-1' }} {{ alarm().unit }} )
+      </div>
+    </div>
+    <label class="flex flex-col gap-1">
+      <span class="text-sm opacity-70">Comentario (Opcional)</span>
+      <textarea
+        class="textarea w-full"
+        maxlength="255"
+        placeholder="¿Qué ha pasado? (Opcional)"
+        #commentBox
+      ></textarea>
+    </label>
+    <div class="modal-action">
+      <button class="btn btn-ghost" (click)="cancelled.emit()">Cancelar</button>
+      <button class="btn btn-primary" (click)="confirmed.emit(commentBox.value)">Reconocer</button>
+    </div>
+  </div>
+</div>
