@@ -15,12 +15,44 @@
     class="stroke-base-300"
   />
   <path
+    d="M 82 230 V 270 H 380"
+    fill="none"
+    stroke-width="3"
+    stroke-dasharray="2 10"
+    stroke-linecap="round"
+    class="stroke-white opacity-50"
+  >
+    <animate
+      attributeName="stroke-dashoffset"
+      from="0"
+      to="-12"
+      dur="1s"
+      repeatCount="indefinite"
+    />
+  </path>
+  <path
     d="M 870 300 H 934"
     fill="none"
     stroke-width="10"
     stroke-linecap="round"
     class="stroke-base-300"
   />
+  <path
+    d="M 870 300 H 934"
+    fill="none"
+    stroke-width="3"
+    stroke-dasharray="2 10"
+    stroke-linecap="round"
+    class="stroke-white opacity-50"
+  >
+    <animate
+      attributeName="stroke-dashoffset"
+      from="0"
+      to="-12"
+      dur="1s"
+      repeatCount="indefinite"
+    />
+  </path>
   <path
     d="M 982 300 H 1040"
     fill="none"
@@ -29,13 +61,21 @@
     class="stroke-base-300"
   />
   <path
-    d="M 960 318 V 395 H 82 V 232"
+    d="M 982 300 H 1040"
     fill="none"
     stroke-width="3"
-    stroke-dasharray="8 6"
+    stroke-dasharray="2 10"
     stroke-linecap="round"
-    class="stroke-base-300 opacity-60"
-  />
+    class="stroke-white opacity-50"
+  >
+    <animate
+      attributeName="stroke-dashoffset"
+      from="0"
+      to="-12"
+      dur="1s"
+      repeatCount="indefinite"
+    />
+  </path>
 
   <!-- ===== TUBO DE MANTENIMIENTO ===== -->
   <path
@@ -53,7 +93,15 @@
     stroke-dasharray="2 10"
     stroke-linecap="round"
     class="stroke-white opacity-70"
-  />
+  >
+    <animate
+      attributeName="stroke-dashoffset"
+      from="0"
+      to="-12"
+      dur="1s"
+      repeatCount="indefinite"
+    />
+  </path>
   <text x="625" y="150" text-anchor="middle" class="fill-base-content text-[9px] opacity-70">
     Tubo de mantenimiento
   </text>
@@ -154,6 +202,47 @@
 
   <!-- ===== PUNTOS DE SENSOR (datos luego) ===== -->
   <circle cx="235" cy="270" r="6" class="fill-base-100 stroke-base-content" />
-  <circle cx="510" cy="175" r="6" class="fill-base-100 stroke-base-content" />
+  <circle cx="535" cy="175" r="6" class="fill-base-100 stroke-base-content" />
   <circle cx="690" cy="263" r="6" class="fill-base-100 stroke-base-content" />
+  <circle cx="890" cy="300" r="6" class="fill-base-100 stroke-base-content" />
+
+  @let ft = readingByTag().get('FT-101');
+  <text
+    x="235"
+    y="252"
+    text-anchor="middle"
+    [class]="'text-[10px] ' + alarm_zone_fill[ft?.alarmState ?? 'NORMAL']"
+  >
+    {{ ft?.measuredValue | number: '1.1-1' }} {{ ft?.unit }}
+  </text>
+
+  @let tt = readingByTag().get('TT-101');
+  <text
+    x="535"
+    y="158"
+    text-anchor="middle"
+    [class]="'text-[10px] ' + alarm_zone_fill[tt?.alarmState ?? 'NORMAL']"
+  >
+    {{ tt?.measuredValue | number: '1.1-1' }} {{ tt?.unit }}
+  </text>
+
+  @let rt = readingByTag().get('RT-101');
+  <text
+    x="690"
+    y="245"
+    text-anchor="middle"
+    [class]="'text-[10px] ' + alarm_zone_fill[rt?.alarmState ?? 'NORMAL']"
+  >
+    {{ rt?.measuredValue | number: '1.1-1' }} {{ rt?.unit }}
+  </text>
+
+  @let pt = readingByTag().get('PT-101');
+  <text
+    x="895"
+    y="280"
+    text-anchor="middle"
+    [class]="'text-[10px] ' + alarm_zone_fill[pt?.alarmState ?? 'NORMAL']"
+  >
+    {{ pt?.measuredValue | number: '1.1-1' }} {{ pt?.unit }}
+  </text>
 </svg>

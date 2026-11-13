@@ -47,3 +47,11 @@ export const ALARM_ZONE_BADGES: Record<AlarmState, string> = {
   LOW_LOW: 'badge-error',
   HIGH_HIGH: 'badge-error',
 };
+
+export const ALARM_ZONE_FILL: Record<AlarmState, string> = {
+  NORMAL: 'fill-base-content',
+  LOW: 'fill-warning',
+  HIGH: 'fill-warning',
+  LOW_LOW: 'fill-error',
+  HIGH_HIGH: 'fill-error',
+};
