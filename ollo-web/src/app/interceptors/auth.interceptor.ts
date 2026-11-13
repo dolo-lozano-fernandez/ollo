@@ -20,7 +20,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         authService.logout();
         router.navigate(['/unauthorized']);
       }
-
+      if (error.status === 403) {
+        router.navigate(['/forbidden']);
+      }
       if (error.status >= 500) {
         router.navigate(['/server-error']);
       }

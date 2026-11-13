@@ -7,6 +7,7 @@ import { authGuard } from './guards/auth.guard';
 import { Unauthorized } from './pages/unauthorized/unauthorized';
 import { NotFound } from './pages/not-found/not-found';
 import { ServerError } from './pages/server-error/server-error';
+import { Forbidden } from './pages/forbidden/forbidden';
 
 export const routes: Routes = [
   {
@@ -15,6 +16,7 @@ export const routes: Routes = [
   },
   { path: 'unauthorized', component: Unauthorized },
   { path: 'server-error', component: ServerError },
+  { path: 'forbidden', component: Forbidden },
   {
     path: '',
     component: Layout,
