@@ -1,0 +1,54 @@
+<section
+  class="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center gap-8 px-6 py-12 text-center"
+>
+  <!-- 500: el 0 del medio es el ojo de OLLO, mareado -->
+  <div
+    aria-hidden="true"
+    class="flex items-center gap-1 text-[7.5rem] font-extrabold leading-none tabular-nums md:text-[12.5rem]"
+  >
+    <span>5</span>
+    <svg
+      viewBox="0 0 56 56"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      class="size-[0.85em] text-primary"
+    >
+      <circle cx="28" cy="28" r="20" stroke-width="8.5" />
+      <g class="pupil">
+        <circle cx="28" cy="29" r="8" stroke-width="2.5" />
+        <circle cx="28" cy="29" r="4.2" fill="currentColor" stroke="none" />
+      </g>
+    </svg>
+    <span>0</span>
+  </div>
+
+  <div class="flex flex-col items-center gap-3">
+    <p class="text-sm font-semibold tracking-[0.14em] text-primary">
+      ERROR 500 · ERROR DEL SERVIDOR
+    </p>
+    <h1 class="text-4xl font-bold text-balance">Algo ha fallado</h1>
+    <p class="text-lg text-pretty text-base-content/70">
+      A OLLO se le ha ido la cabeza por un momento. El fallo está en el servidor, no en ti, y suele
+      ser pasajero: espera unos segundos y vuelve a intentarlo.
+    </p>
+  </div>
+
+  <a href="/" class="btn btn-primary btn-lg">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-6"
+    >
+      <path
+        d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+      />
+    </svg>
+    Reintentar
+  </a>
+</section>
