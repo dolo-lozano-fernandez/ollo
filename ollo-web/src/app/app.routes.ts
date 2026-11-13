@@ -8,6 +8,7 @@ import { Unauthorized } from './pages/unauthorized/unauthorized';
 import { NotFound } from './pages/not-found/not-found';
 import { ServerError } from './pages/server-error/server-error';
 import { Forbidden } from './pages/forbidden/forbidden';
+import { Trends } from './pages/trends/trends';
 
 export const routes: Routes = [
   {
@@ -24,7 +25,7 @@ export const routes: Routes = [
     children: [
       { path: '', component: Home },
       { path: 'alarmas', component: Alarms },
-      // en el futuro: { path: 'alarmas', component: Alarmas }, etc.
+      { path: 'tendencias', component: Trends },
       { path: '**', component: NotFound },
     ],
   },
