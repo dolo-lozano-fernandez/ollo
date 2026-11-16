@@ -1,9 +1,13 @@
 package com.ollo.api.service;
 
+import com.ollo.api.dto.ReadingPointResponseDto;
 import com.ollo.api.dto.ReadingRequestDto;
 import com.ollo.api.exception.ResourceNotFoundException;
 
 import jakarta.validation.Valid;
+
+import java.time.Instant;
+import java.util.List;
 
 /**
  * Servicio de ingesta de lecturas. Agrupa la recepción, validación y
@@ -28,4 +32,6 @@ public interface ReadingService {
      *         {@code holding_tube_volume} al calcular RT-101.
      */
     void ingest(@Valid ReadingRequestDto dto);
+
+    List<ReadingPointResponseDto> findHistory(String tag, Instant from, Instant to);
 }

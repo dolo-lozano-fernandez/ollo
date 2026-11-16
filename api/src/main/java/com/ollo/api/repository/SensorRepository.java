@@ -29,4 +29,5 @@ public interface SensorRepository extends JpaRepository<Sensor,Integer> {
      */
     List<Sensor> findByActiveTrueOrderByTagAsc();
 
+    Optional<Sensor> findByTag(String tag);
 }

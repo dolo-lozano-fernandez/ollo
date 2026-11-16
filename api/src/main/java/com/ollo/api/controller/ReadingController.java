@@ -1,6 +1,7 @@
 package com.ollo.api.controller;
 
 import com.ollo.api.dto.LatestReadingResponseDto;
+import com.ollo.api.dto.ReadingPointResponseDto;
 import com.ollo.api.dto.ReadingRequestDto;
 import com.ollo.api.exception.ResourceNotFoundException;
 import com.ollo.api.service.LatestReadingServiceImpl;
@@ -10,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Instant;
 import java.util.List;
 
 
@@ -66,5 +68,10 @@ public class ReadingController {
     public ResponseEntity<List<LatestReadingResponseDto>> getLatestReadings() {
         List<LatestReadingResponseDto> response = latestReadingService.findLatest();
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping()
+    List<ReadingPointResponseDto> findHistory(@RequestParam String tag,@RequestParam Instant from,@RequestParam Instant to){
+       return readingService.findHistory(tag,from,to);
     }
 }

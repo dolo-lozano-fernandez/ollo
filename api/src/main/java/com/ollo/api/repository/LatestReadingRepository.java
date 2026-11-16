@@ -17,4 +17,6 @@ public interface LatestReadingRepository extends JpaRepository<LatestReading,Lon
      * @return lista de últimas lecturas.
      */
  List<LatestReading> findAllByOrderByTagAsc();
+
+
 }

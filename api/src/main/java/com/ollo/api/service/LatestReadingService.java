@@ -1,7 +1,9 @@
 package com.ollo.api.service;
 
 import com.ollo.api.dto.LatestReadingResponseDto;
+import com.ollo.api.model.Sensor;
 
+import java.time.Instant;
 import java.util.List;
 
 /**
@@ -19,4 +21,5 @@ public interface LatestReadingService {
      *         (tag, nombre, tipo, unidad, valor, calidad y momento).
      */
     List<LatestReadingResponseDto> findLatest();
+
 }

@@ -2,8 +2,14 @@ package com.ollo.api.service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
+import com.ollo.api.dto.ReadingPointResponseDto;
+import com.ollo.api.exception.InvalidRequestException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -27,6 +33,8 @@ import com.ollo.api.repository.ProcessParameterRepository;
 import com.ollo.api.repository.ReadingRepository;
 import com.ollo.api.repository.SensorRepository;
 
+
+
 /**
  * Implementación por defecto de {@link ReadingService}.
  *
@@ -39,6 +47,8 @@ import com.ollo.api.repository.SensorRepository;
 @Validated
 public class ReadingServiceImpl implements ReadingService {
 
+
+    private static final Duration MAX_HISTORY_RANGE = Duration.ofHours(8);
     private final DeviceRepository deviceRepository;
     private final SensorRepository sensorRepository;
     private final ReadingRepository readingRepository;
@@ -259,4 +269,34 @@ public class ReadingServiceImpl implements ReadingService {
         return String.format(Locale.of("es", "ES"), "%s - Alarma %s (%.1f %s)", sensor.getTag(), limitType.name(), limitValue.doubleValue(),sensor.getUnit());
     }
 
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReadingPointResponseDto> findHistory(String tag, Instant from, Instant to){
+        if(from.isAfter(to)){
+            throw  new InvalidRequestException(
+                    "From must be before to");
+        }
+
+        Duration requestRange=Duration.between(from,to);
+        if(requestRange.compareTo(MAX_HISTORY_RANGE) > 0){
+            throw  new InvalidRequestException(
+                    "Requested range exceeds the maximum of " + MAX_HISTORY_RANGE.toHours() + " hours");
+        }
+
+        Sensor sensor = sensorRepository.findByTag(tag).orElse(null);
+
+        if(sensor == null){
+           throw  new ResourceNotFoundException(
+                    "Unknown sensor " + tag);
+
+        }
+
+        List<Reading> readings = readingRepository.findBySensorAndMeasuredAtBetweenOrderByMeasuredAtAsc(sensor,from,to);
+        List<ReadingPointResponseDto> readingPointResponseDtoList= new ArrayList<>();
+       for(Reading reading:readings){
+           readingPointResponseDtoList.add(readingMapper.toReadingPoint(reading));
+       }
+       return readingPointResponseDtoList;
+    }
 }

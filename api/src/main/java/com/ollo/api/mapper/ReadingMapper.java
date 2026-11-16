@@ -3,6 +3,7 @@ package com.ollo.api.mapper;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+import com.ollo.api.dto.ReadingPointResponseDto;
 import org.springframework.stereotype.Component;
 
 import com.ollo.api.dto.ReadingItemDto;
@@ -20,10 +21,18 @@ public class ReadingMapper {
 
     public Reading toEntity(ReadingItemDto item, Sensor sensor, Instant measuredAt, ReadingQuality quality) {
         Reading entity = new Reading();
-        entity.setSensor(sensor);                 // el objeto Sensor, no el texto del device
+        entity.setSensor(sensor);
         entity.setMeasuredAt(measuredAt);
         entity.setMeasuredValue(BigDecimal.valueOf(item.getValue()));
         entity.setQuality(quality);
         return entity;
+    }
+
+    public ReadingPointResponseDto toReadingPoint(Reading reading){
+        ReadingPointResponseDto readingPointResponseDto = new ReadingPointResponseDto(
+                reading.getMeasuredAt(),reading.getMeasuredValue(),reading.getQuality()
+        );
+
+        return readingPointResponseDto;
     }
 }

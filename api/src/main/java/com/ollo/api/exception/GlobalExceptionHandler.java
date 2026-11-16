@@ -57,4 +57,12 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
+
+
+    @ExceptionHandler(InvalidRequestException.class)
+    public ResponseEntity<ErrorResponseDto> handleInvalidRequest(InvalidRequestException ex){
+        ErrorResponseDto error = new ErrorResponseDto("Bad Request", ex.getMessage(), HttpStatus.BAD_REQUEST.value(), Instant.now());
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+
 }
