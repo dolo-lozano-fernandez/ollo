@@ -9,6 +9,7 @@ import { NotFound } from './pages/not-found/not-found';
 import { ServerError } from './pages/server-error/server-error';
 import { Forbidden } from './pages/forbidden/forbidden';
 import { Trends } from './pages/trends/trends';
+import { Demo } from './pages/demo/demo';
 
 export const routes: Routes = [
   {
@@ -26,6 +27,7 @@ export const routes: Routes = [
       { path: '', component: Home },
       { path: 'alarmas', component: Alarms },
       { path: 'tendencias', component: Trends },
+      { path: 'demostracion', component: Demo },
       { path: '**', component: NotFound },
     ],
   },

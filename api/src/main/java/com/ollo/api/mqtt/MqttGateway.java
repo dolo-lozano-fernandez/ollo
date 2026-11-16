@@ -29,7 +29,7 @@ import tools.jackson.databind.ObjectMapper;
  * publican sus lecturas.
  */
 @Component
-public class MqttReadingListener {
+public class MqttGateway {
 
     private final ReadingService readingService;
     private MqttClient client;
@@ -37,13 +37,16 @@ public class MqttReadingListener {
     private final String clientId;
     private final String topic;
     private final ObjectMapper objectMapper;
-    private static final Logger log = LoggerFactory.getLogger(MqttReadingListener.class);
+    private static final Logger log = LoggerFactory.getLogger(MqttGateway.class);
+    private static final String SCENARIO_TOPIC = "ollo/sim/scenario";
 
-    public MqttReadingListener(ReadingService readingService,
-            ObjectMapper objectMapper,
-            @Value("${ollo.mqtt.broker-url}") String brokerUrl,
-            @Value("${ollo.mqtt.client-id}") String clientId,
-            @Value("${ollo.mqtt.topic}") String topic) {
+
+
+    public MqttGateway(ReadingService readingService,
+                       ObjectMapper objectMapper,
+                       @Value("${ollo.mqtt.broker-url}") String brokerUrl,
+                       @Value("${ollo.mqtt.client-id}") String clientId,
+                       @Value("${ollo.mqtt.topic}") String topic) {
         this.readingService = readingService;
         this.brokerUrl = brokerUrl;
         this.clientId = clientId;
@@ -98,6 +101,16 @@ public class MqttReadingListener {
         }
     }
 
+    public void publishScenario(String scenario) {
+        try {
+            MqttMessage message = new MqttMessage(scenario.getBytes(StandardCharsets.UTF_8));
+            message.setQos(1);
+            client.publish(SCENARIO_TOPIC, message);
+            log.info("Scenario command published: {}", scenario);
+        } catch (MqttException e) {
+            log.error("Could not publish scenario {}: {}", scenario, e.getMessage());
+        }
+    }
 
         /**
      * Cierra la conexión con el broker de forma limpia cuando el

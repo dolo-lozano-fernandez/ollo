@@ -1,10 +1,8 @@
 package com.ollo.api.service;
 
-import com.ollo.api.dto.LatestReadingResponseDto;
-import com.ollo.api.model.Sensor;
-
-import java.time.Instant;
 import java.util.List;
+
+import com.ollo.api.dto.LatestReadingResponseDto;
 
 /**
  * Servicio de últimas lecturas de los sensores. Proporciona la
