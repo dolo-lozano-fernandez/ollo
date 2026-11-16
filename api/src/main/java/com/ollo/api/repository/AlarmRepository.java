@@ -1,5 +1,7 @@
 package com.ollo.api.repository;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -20,4 +22,5 @@ public interface AlarmRepository extends JpaRepository<Alarm,Long> {
      * @return la alarma abierta o vacío si el sensor no tiene ninguna.
      */
     Optional<Alarm> findBySensorAndClearedAtIsNull(Sensor sensor);
+    List<Alarm> findByRaisedAtBetweenOrderByRaisedAtDesc(Instant from, Instant to);
 }

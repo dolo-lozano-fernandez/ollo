@@ -4,6 +4,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.ollo.api.dto.AlarmHistoryResponseDto;
+import com.ollo.api.exception.InvalidRequestException;
+import com.ollo.api.mapper.AlarmMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,12 +30,14 @@ public class AlarmServiceImpl implements AlarmService {
     private final PendingAlarmMapper pendingAlarmMapper;
     private final AlarmRepository alarmRepository;
     private final AppUserRepository appUserRepository;
+    private final AlarmMapper alarmMapper;
 
-    public AlarmServiceImpl(PendingAlarmRepository pendingAlarmRepository, AppUserRepository appUserRepository, AlarmRepository alarmRepository, PendingAlarmMapper pendingAlarmMapper) {
+    public AlarmServiceImpl(PendingAlarmRepository pendingAlarmRepository, AppUserRepository appUserRepository, AlarmRepository alarmRepository, PendingAlarmMapper pendingAlarmMapper,AlarmMapper alarmMapper) {
         this.pendingAlarmRepository = pendingAlarmRepository;
         this.pendingAlarmMapper = pendingAlarmMapper;
         this.appUserRepository = appUserRepository;
         this.alarmRepository = alarmRepository;
+        this.alarmMapper = alarmMapper;
     }
 
         /**
@@ -84,4 +89,20 @@ public class AlarmServiceImpl implements AlarmService {
         alarmRepository.save(alarm);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<AlarmHistoryResponseDto> findHistory(Instant from, Instant to){
+        if(from.isAfter(to)){
+            throw  new InvalidRequestException("From must be before to");
+        }
+
+        List<Alarm> alarms = alarmRepository.findByRaisedAtBetweenOrderByRaisedAtDesc(from,to);
+        List<AlarmHistoryResponseDto> alarmHistoryResponseList= new ArrayList<>();
+
+        for(Alarm alarm :alarms){
+            alarmHistoryResponseList.add(alarmMapper.toHistory(alarm));
+
+        }
+        return alarmHistoryResponseList;
+    }
 }

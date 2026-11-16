@@ -1,7 +1,9 @@
 package com.ollo.api.service;
 
+import java.time.Instant;
 import java.util.List;
 
+import com.ollo.api.dto.AlarmHistoryResponseDto;
 import com.ollo.api.dto.PendingAlarmResponseDto;
 import com.ollo.api.exception.ResourceNotFoundException;
 
@@ -35,4 +37,7 @@ public interface AlarmService {
      */
 
     void acknowledge(Long id, String comment,String username);
+
+List<AlarmHistoryResponseDto> findHistory(Instant from, Instant to);
+
 }
