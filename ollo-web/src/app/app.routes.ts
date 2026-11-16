@@ -10,6 +10,7 @@ import { ServerError } from './pages/server-error/server-error';
 import { Forbidden } from './pages/forbidden/forbidden';
 import { Trends } from './pages/trends/trends';
 import { Demo } from './pages/demo/demo';
+import { History } from './pages/history/history';
 
 export const routes: Routes = [
   {
@@ -28,6 +29,7 @@ export const routes: Routes = [
       { path: 'alarmas', component: Alarms },
       { path: 'tendencias', component: Trends },
       { path: 'demostracion', component: Demo },
+      { path: 'history', component: History },
       { path: '**', component: NotFound },
     ],
   },

@@ -1,0 +1,31 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Prioridad</th>
+        <th>Mensaje</th>
+        <th>Saltó</th>
+        <th>Despejada</th>
+        <th>Reconocida</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (alarm of alarms(); track $index) {
+        <tr>
+          <td>
+            {{ alarm.tag }}
+            <div class="text-xs opacity-70">{{ alarm.sensorName }}</div>
+          </td>
+          <td>{{ alarm.priority }}</td>
+          <td>{{ alarm.message }}</td>
+          <td class="whitespace-nowrap">{{ alarm.raisedAt | date: 'dd/MM HH:mm:ss' }}</td>
+          <td class="whitespace-nowrap">
+            {{ alarm.clearedAt ? (alarm.clearedAt | date: 'dd/MM HH:mm:ss') : 'Activa' }}
+          </td>
+          <td>{{ alarm.acknowledgedBy ?? 'Sin reconocer' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
