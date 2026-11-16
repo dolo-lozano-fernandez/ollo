@@ -26,7 +26,11 @@ public class Simulator {
     private static final String DEVICE = "esp32-htst-01";
     private static final String TOPIC = "ollo/" + DEVICE + "/readings";
 
+    private static final String SCENARIO_TOPIC = "ollo/sim/scenario";
+
     private static final Random RANDOM = new Random();
+
+    private static volatile Scenario currentScenario = Scenario.NORMAL;
 
     private static final String JSON_TEMPLATE = """
         {
@@ -62,11 +66,23 @@ public class Simulator {
                 System.err.println("Error closing MQTT client: " + e.getMessage());
             }
         }));
+
+            client.subscribe(SCENARIO_TOPIC,(topic, message) -> {
+                String name = new String(message.getPayload()).trim();
+                try {
+                currentScenario = Scenario.valueOf(name);
+                System.out.println("Escenario cambiado " + name);
+                }catch (IllegalArgumentException e){
+                    System.err.println("Escenario desconocido: " + name);
+                }
+
+            });
+
         while (true) {
 
-            double tt = vary(73.5, 0.1);
-            double pt = vary(3.0, 0.02);
-            double ft = vary(15.0, 0.1);
+            double tt = vary(currentScenario.getTemperature(), 0.1);
+            double pt = vary(currentScenario.getPressure(), 0.02);
+            double ft = vary(currentScenario.getFlow(), 0.1);
 
             String timestamp = Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();
             String json = String.format(Locale.ROOT, JSON_TEMPLATE, DEVICE, timestamp, tt, pt, ft);
