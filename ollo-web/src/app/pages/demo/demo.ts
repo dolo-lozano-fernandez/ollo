@@ -19,6 +19,7 @@ export class Demo {
   demoService = inject(DemoService);
   readingsService = inject(ReadingsService);
 
+
   runScenario(scenario: string) {
     this.demoService.triggerScenario(scenario).subscribe();
   }
@@ -36,6 +37,8 @@ export class Demo {
   time = computed(() => this.readings().find((r) => r.tag === 'RT-101'));
 
 
+  commandSteps = ['Botón', 'API', 'MQTT', 'Simulador'];
+responseSteps = ['Lecturas', 'Alarmas', 'Pantalla'];
   scenarios: Scenario[] = [
     {
       key: 'NORMAL',
