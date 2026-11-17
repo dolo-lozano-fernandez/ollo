@@ -47,6 +47,7 @@
           unit="bar"
           [label]="p.tag"
           [state]="p.alarmState"
+          [reliable]="p.quality === 'GOOD'"
         />
       }
       @if (flow(); as f) {
@@ -56,6 +57,7 @@
           unit="L/min"
           [label]="f.tag"
           [state]="f.alarmState"
+          [reliable]="f.quality === 'GOOD'"
         />
       }
       @if (temperature(); as t) {
@@ -66,6 +68,7 @@
           unit="°C"
           [label]="t.tag"
           [state]="t.alarmState"
+          [reliable]="t.quality === 'GOOD'"
         />
       }
       @if (time(); as t) {
@@ -75,6 +78,7 @@
           unit="s"
           [label]="t.tag"
           [state]="t.alarmState"
+          [reliable]="t.quality === 'GOOD'"
         />
       }
     </div>

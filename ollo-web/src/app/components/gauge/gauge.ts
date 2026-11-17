@@ -13,11 +13,16 @@ export class Gauge {
   min = input<number>(0);
   unit = input<string>('');
   label = input<string>('');
-
+  reliable = input<boolean>(true);
   state = input<string | null>(null);
 
   color = computed(() => {
     const styles = getComputedStyle(document.documentElement);
+
+    if (!this.reliable()) {
+      return styles.getPropertyValue('--color-base-content');
+    }
+
     switch (this.state()) {
       case 'LOW_LOW':
         return styles.getPropertyValue('--color-error');
@@ -39,9 +44,9 @@ export class Gauge {
         min: this.min(),
         max: this.max(),
         progress: { show: true, itemStyle: { color: this.color() } },
-        pointer: { itemStyle: { color: this.color() } },
+        pointer: { itemStyle: { color: this.color() }, show: this.reliable() },
         detail: {
-          formatter: `{value} ${this.unit()}`,
+          formatter: this.reliable() ? `{value} ${this.unit()}` : 'sin datos',
           offsetCenter: [0, '70%'],
           fontSize: 18,
           color: this.color(),
