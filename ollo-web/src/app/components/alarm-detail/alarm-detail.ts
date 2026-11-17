@@ -4,9 +4,9 @@ import {
   ALARM_PRIORITY_BADGES,
   ALARM_PRIORITY_LABELS,
   ALARM_STATE_LABELS,
-} from '../../models/alarm-labels';
+} from '../../models/alarm-labels.model';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { ALARM_HELP } from '../../models/alarm-help';
+import { ALARM_HELP } from '../../models/alarm-help.model';
 
 @Component({
   imports: [DatePipe, DecimalPipe],

@@ -4,7 +4,7 @@ import {
   ALARM_ZONE_CARD_CLASSES,
   ALARM_ZONE_LABELS,
   ALARM_ZONE_BADGES,
-} from '../../models/alarm-labels';
+} from '../../models/alarm-labels.model';
 import { DecimalPipe } from '@angular/common';
 
 @Component({

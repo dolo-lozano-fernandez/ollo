@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { LatestReading } from '../../models/latest-reading.model';
-import { ALARM_ZONE_FILL } from '../../models/alarm-labels';
+import { ALARM_ZONE_FILL } from '../../models/alarm-labels.model';
 import { DecimalPipe } from '@angular/common';
 
 @Component({

@@ -1,0 +1,13 @@
+<div class="card card-sm bg-base-200 border border-base-300 h-full">
+  <div class="card-body">
+    <h3 class="card-title">{{ scenario().title }}</h3>
+    <p class="text-sm opacity-70">{{ scenario().description }}</p>
+
+    <p class="text-sm mt-2">
+      <span class="opacity-70">Qué cambia:</span>&nbsp;{{ scenario().change }}
+    </p>
+    <div class="card-actions justify-end mt-2">
+      <button class="btn btn-primary btn-sm" (click)="run.emit(scenario().key)">Iniciar</button>
+    </div>
+  </div>
+</div>

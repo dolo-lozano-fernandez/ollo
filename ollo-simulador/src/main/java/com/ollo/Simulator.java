@@ -27,10 +27,12 @@ public class Simulator {
     private static final String TOPIC = "ollo/" + DEVICE + "/readings";
 
     private static final String SCENARIO_TOPIC = "ollo/sim/scenario";
+    private static volatile Scenario currentScenario = Scenario.NORMAL;
+
+    private static final String STATUS_TOPIC = "ollo/sim/status";
 
     private static final Random RANDOM = new Random();
 
-    private static volatile Scenario currentScenario = Scenario.NORMAL;
 
     private static final String JSON_TEMPLATE = """
         {
@@ -54,10 +56,13 @@ public class Simulator {
         MqttConnectOptions options = new MqttConnectOptions();
         options.setAutomaticReconnect(true);
         options.setCleanSession(true);
+        options.setWill(STATUS_TOPIC,"offline".getBytes(StandardCharsets.UTF_8),1,true);
         client.connect(options);
+        client.publish(STATUS_TOPIC,"online".getBytes(StandardCharsets.UTF_8),1,true);
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try {
                 if (client.isConnected()) {
+                    client.publish(STATUS_TOPIC,"offline".getBytes(StandardCharsets.UTF_8),1,true);
                     client.disconnect();
                 }
                 client.close();

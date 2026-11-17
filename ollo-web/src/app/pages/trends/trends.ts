@@ -41,6 +41,7 @@ export class Trends implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     clearInterval(this.refreshTimer);
   }
+
   loadHistory(showSpinner = true) {
     const to = new Date().toISOString();
     const from = new Date(Date.now() - Number(this.range()) * 60 * 1000).toISOString();
@@ -48,13 +49,20 @@ export class Trends implements OnInit, OnDestroy {
 
     if (showSpinner) {
       request = request.pipe(delay(1500));
-
       this.loading.set(true);
     }
+    
     request.subscribe({
       next: (points) => {
         this.readings.set(points);
-        this.loading.set(false);
+        if (showSpinner) {
+          this.loading.set(false);
+        }
+      },
+      error: () => {
+        if (showSpinner) {
+          this.loading.set(false);
+        }
       },
     });
   }
@@ -64,8 +72,8 @@ export class Trends implements OnInit, OnDestroy {
     this.loadHistory();
   }
 
-  onDateChange(grafficRange: string) {
-    this.range.set(grafficRange);
+  onDateChange(graphRange: string) {
+    this.range.set(graphRange);
     this.loadHistory();
   }
 }

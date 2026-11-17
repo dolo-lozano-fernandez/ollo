@@ -1,19 +1,69 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { DemoService } from '../../services/demoService';
+import { Scenario } from '../../models/scenario.model';
+import { ScenarioCard } from '../../components/scenario-card/scenario-card';
+import { ReadingsService } from '../../services/readingService';
+import { catchError, EMPTY, switchMap, timer } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { LatestReading } from '../../models/latest-reading.model';
+import { VariableCard } from '../../components/variable-card/variable-card';
+import { Gauge } from '../../components/gauge/gauge';
 
 @Component({
-  imports: [],
+  imports: [ScenarioCard, Gauge],
   selector: 'app-demo',
   styleUrl: './demo.css',
   templateUrl: './demo.html',
 })
 export class Demo {
+  demoService = inject(DemoService);
+  readingsService = inject(ReadingsService);
 
-
-  demoService = inject(DemoService)
-
-  runScenario(scenario:string){
-    this.demoService.triggerScenario(scenario).subscribe()
+  runScenario(scenario: string) {
+    this.demoService.triggerScenario(scenario).subscribe();
   }
 
+  readings = toSignal(
+    timer(0, 1000).pipe(
+      switchMap(() => this.readingsService.getLatest().pipe(catchError(() => EMPTY))),
+    ),
+    { initialValue: [] as LatestReading[] },
+  );
+
+  pressure = computed(() => this.readings().find((r) => r.tag === 'PT-101'));
+  flow = computed(() => this.readings().find((r) => r.tag === 'FT-101'));
+  temperature = computed(() => this.readings().find((r) => r.tag === 'TT-101'));
+  time = computed(() => this.readings().find((r) => r.tag === 'RT-101'));
+
+
+  scenarios: Scenario[] = [
+    {
+      key: 'NORMAL',
+      title: 'Normal',
+      description: 'La planta vuelve a sus valores de trabajo y se apagan las alarmas.',
+      change: 'Todos los sensores vuelven a su valor normal',
+      alarms: [],
+    },
+    {
+      key: 'LOW_TEMPERATURE',
+      title: 'Temperatura baja',
+      description: 'La temperatura de pasteurización cae por debajo del mínimo de seguridad.',
+      change: 'TT-101 baja a 71,5 °C',
+      alarms: ['TT-101 LL'],
+    },
+    {
+      key: 'HIGH_FLOW',
+      title: 'Caudal alto',
+      description: 'El caudal sube y el tiempo de retención cae por debajo del mínimo legal.',
+      change: 'FT-101 sube a 27 L/min (RT-101 ≈ 13,9 s)',
+      alarms: ['FT-101 H', 'RT-101 LL'],
+    },
+    {
+      key: 'HIGH_PRESSURE',
+      title: 'Presión alta',
+      description: 'La presión de descarga sube por encima del límite.',
+      change: 'PT-101 sube a 6,8 bar',
+      alarms: ['PT-101 H'],
+    },
+  ];
 }

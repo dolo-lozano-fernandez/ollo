@@ -1,14 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AlarmService } from '../../services/alarmsService';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { filter, switchMap, timer } from 'rxjs';
+import { catchError, EMPTY, filter, switchMap, timer } from 'rxjs';
 import { AlarmPriority, PendingAlarm } from '../../models/pending-alarm.model';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import {
   ALARM_PRIORITY_BADGES,
   ALARM_PRIORITY_LABELS,
   ALARM_STATE_LABELS,
-} from '../../models/alarm-labels';
+} from '../../models/alarm-labels.model';
 import { StatCard } from '../../components/stat-card/stat-card';
 import { AlarmDetail } from '../../components/alarm-detail/alarm-detail';
 import { AcknowledgeDialog } from '../../components/acknowledge-dialog/acknowledge-dialog';
@@ -22,7 +22,7 @@ import { AcknowledgeDialog } from '../../components/acknowledge-dialog/acknowled
 export class Alarms {
   private alarmService = inject(AlarmService);
 
-  alarms = toSignal(timer(0, 3000).pipe(switchMap(() => this.alarmService.getPending())), {
+  alarms = toSignal(timer(0, 3000).pipe(switchMap(() => this.alarmService.getPending().pipe(catchError(()=>EMPTY)))), {
     initialValue: [] as PendingAlarm[],
   });
 

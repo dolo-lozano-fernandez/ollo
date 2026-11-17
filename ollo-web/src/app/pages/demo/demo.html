@@ -1,4 +1,62 @@
-<button class="btn" (click)="runScenario('NORMAL')">NORMAL</button>
-<button class="btn" (click)="runScenario('LOW_TEMPERATURE')">LOW_TEMPERATURE</button>
-<button class="btn" (click)="runScenario('HIGH_FLOW')">HIGH_FLOW</button>
-<button class="btn" (click)="runScenario('HIGH_PRESSURE')">HIGH_PRESSURE</button>
+<div>
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold">Demostración</h1>
+    <span class="badge badge-warning badge-sm">Solo administración</span>
+    <p class="text-sm opacity-70">
+      Provoca situaciones simuladas para ver cómo reacciona OLLO en vivo
+    </p>
+  </div>
+
+
+  <div class="mb-6">
+    <h2 class="text-lg font-bold mb-2">En directo</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      @if (pressure(); as p) {
+        <app-gauge
+          [value]="p.measuredValue ?? 0"
+          [max]="5"
+          unit="bar"
+          [label]="p.tag"
+          [state]="p.alarmState"
+        />
+      }
+      @if (flow(); as f) {
+        <app-gauge
+          [value]="f.measuredValue ?? 0"
+          [max]="30"
+          unit="L/min"
+          [label]="f.tag"
+          [state]="f.alarmState"
+        />
+      }
+      @if (temperature(); as t) {
+        <app-gauge
+          [value]="t.measuredValue ?? 0"
+          [min]="60"
+          [max]="90"
+          unit="°C"
+          [label]="t.tag"
+          [state]="t.alarmState"
+        />
+      }
+      @if (time(); as t) {
+        <app-gauge
+          [value]="t.measuredValue ?? 0"
+          [max]="50"
+          unit="s"
+          [label]="t.tag"
+          [state]="t.alarmState"
+        />
+      }
+    </div>
+
+  </div>
+
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    @for (scenario of scenarios; track scenario.key) {
+      <app-scenario-card [scenario]="scenario" (run)="runScenario($event)" />
+    }
+  </div>
+
+</div>

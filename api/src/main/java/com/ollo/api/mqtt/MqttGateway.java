@@ -2,6 +2,7 @@ package com.ollo.api.mqtt;
 
 import java.nio.charset.StandardCharsets;
 
+import com.ollo.api.service.DeviceStatusService;
 import org.eclipse.paho.client.mqttv3.MqttClient;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
@@ -32,6 +33,7 @@ import tools.jackson.databind.ObjectMapper;
 public class MqttGateway {
 
     private final ReadingService readingService;
+    private final DeviceStatusService deviceStatusService;
     private MqttClient client;
     private final String brokerUrl;
     private final String clientId;
@@ -39,6 +41,8 @@ public class MqttGateway {
     private final ObjectMapper objectMapper;
     private static final Logger log = LoggerFactory.getLogger(MqttGateway.class);
     private static final String SCENARIO_TOPIC = "ollo/sim/scenario";
+    private static final String STATUS_TOPIC = "ollo/sim/status";
+
 
 
 
@@ -46,12 +50,13 @@ public class MqttGateway {
                        ObjectMapper objectMapper,
                        @Value("${ollo.mqtt.broker-url}") String brokerUrl,
                        @Value("${ollo.mqtt.client-id}") String clientId,
-                       @Value("${ollo.mqtt.topic}") String topic) {
+                       @Value("${ollo.mqtt.topic}") String topic,DeviceStatusService deviceStatusService) {
         this.readingService = readingService;
         this.brokerUrl = brokerUrl;
         this.clientId = clientId;
         this.topic = topic;
         this.objectMapper = objectMapper;
+        this.deviceStatusService = deviceStatusService;
     }
 
 
@@ -72,6 +77,7 @@ public class MqttGateway {
             client.connect(options);
 
             client.subscribe(topic, 1, this::handleMessage);
+            client.subscribe(STATUS_TOPIC,1,this::handleStatus);
 
             log.info("Connected to MQTT broker {} and subscribed to {}", brokerUrl, topic);
 
@@ -98,6 +104,16 @@ public class MqttGateway {
             readingService.ingest(dto);
         } catch (Exception e) {
             log.warn("Message on {} rejected: {}", topic, e.getMessage());
+        }
+    }
+
+    private void handleStatus(String topic,MqttMessage message){
+        try {
+            String status = new String(message.getPayload(),StandardCharsets.UTF_8);
+            deviceStatusService.updateStatus(status);
+            log.info("Device status received: {}", status);
+        } catch (Exception e) {
+            log.warn("Status message on {} rejected: {}", topic, e.getMessage());
         }
     }
 
