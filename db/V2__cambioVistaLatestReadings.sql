@@ -6,10 +6,10 @@ SELECT
   s.type,
   s.source,
   s.unit,
-  s.limit_ll,          -- nuevo
-  s.limit_l,           -- nuevo
-  s.limit_h,           -- nuevo
-  s.limit_hh,          -- nuevo
+  s.limit_ll,        
+  s.limit_l,          
+  s.limit_h,          
+  s.limit_hh,        
   d.code        AS device_code,
   d.online,
   r.measured_value,
