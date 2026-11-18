@@ -13,6 +13,8 @@ import { Demo } from './pages/demo/demo';
 import { History } from './pages/history/history';
 import { adminGuard } from './guards/admin.guard';
 import { CreateUser } from './pages/create-user/create-user';
+import { AuditLog } from './pages/audit-log/audit-log';
+import { auditGuard } from './guards/audit.guard';
 
 export const routes: Routes = [
   {
@@ -33,6 +35,7 @@ export const routes: Routes = [
       { path: 'demostracion', component: Demo, canActivate: [adminGuard] },
       { path: 'history', component: History },
       { path: 'usuarios', component: CreateUser, canActivate: [adminGuard] },
+      { path: 'registro', component: AuditLog , canActivate: [auditGuard] },
       { path: '**', component: NotFound },
     ],
   },

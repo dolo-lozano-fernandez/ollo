@@ -28,7 +28,6 @@ export class History implements OnInit {
     this.alarmService.getHistory(this.from()+'T00:00:00Z', this.to()+'T23:59:59Z').subscribe({
       next: (alarmsList) => {
         this.alarms.set(alarmsList);
-        console.log(alarmsList);
       },
     });
   }
