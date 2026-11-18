@@ -12,6 +12,7 @@ import { Trends } from './pages/trends/trends';
 import { Demo } from './pages/demo/demo';
 import { History } from './pages/history/history';
 import { adminGuard } from './guards/admin.guard';
+import { CreateUser } from './pages/create-user/create-user';
 
 export const routes: Routes = [
   {
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: 'tendencias', component: Trends },
       { path: 'demostracion', component: Demo, canActivate: [adminGuard] },
       { path: 'history', component: History },
+      { path: 'usuarios', component: CreateUser, canActivate: [adminGuard] },
       { path: '**', component: NotFound },
     ],
   },
