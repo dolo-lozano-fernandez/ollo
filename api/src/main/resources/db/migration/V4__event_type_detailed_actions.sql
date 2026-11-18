@@ -1,0 +1,9 @@
+ALTER TABLE event_log
+    MODIFY event_type ENUM(
+    'USER_LOGIN',
+    'USER_CREATED',
+    'ALARM_RAISED',
+    'ALARM_ACKNOWLEDGED',
+    'DEVICE_STATE_CHANGE',
+    'SYSTEM_CONFIG_CHANGE'
+    ) NOT NULL;

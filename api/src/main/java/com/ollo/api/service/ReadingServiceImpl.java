@@ -10,6 +10,7 @@ import java.util.Locale;
 
 import com.ollo.api.dto.ReadingPointResponseDto;
 import com.ollo.api.exception.InvalidRequestException;
+import com.ollo.api.model.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -18,15 +19,6 @@ import com.ollo.api.dto.ReadingItemDto;
 import com.ollo.api.dto.ReadingRequestDto;
 import com.ollo.api.exception.ResourceNotFoundException;
 import com.ollo.api.mapper.ReadingMapper;
-import com.ollo.api.model.Alarm;
-import com.ollo.api.model.AlarmPriority;
-import com.ollo.api.model.AlarmState;
-import com.ollo.api.model.Device;
-import com.ollo.api.model.LimitType;
-import com.ollo.api.model.ProcessParameter;
-import com.ollo.api.model.Reading;
-import com.ollo.api.model.ReadingQuality;
-import com.ollo.api.model.Sensor;
 import com.ollo.api.repository.AlarmRepository;
 import com.ollo.api.repository.DeviceRepository;
 import com.ollo.api.repository.ProcessParameterRepository;
@@ -55,21 +47,19 @@ public class ReadingServiceImpl implements ReadingService {
     private final ReadingMapper readingMapper;
     private final ProcessParameterRepository parameterRepository;
     private final AlarmRepository alarmRepository;
+    private final EventLogService eventLogService;
 
-    public ReadingServiceImpl(DeviceRepository deviceRepository,
-            SensorRepository sensorRepository,
-            ReadingRepository readingRepository,
-            ReadingMapper readingMapper, ProcessParameterRepository parameterRepository, AlarmRepository alarmRepository) {
+    public ReadingServiceImpl(DeviceRepository deviceRepository, SensorRepository sensorRepository, ReadingRepository readingRepository, ReadingMapper readingMapper, ProcessParameterRepository parameterRepository, AlarmRepository alarmRepository, EventLogService eventLogService) {
         this.deviceRepository = deviceRepository;
         this.sensorRepository = sensorRepository;
         this.readingRepository = readingRepository;
         this.readingMapper = readingMapper;
         this.parameterRepository = parameterRepository;
         this.alarmRepository = alarmRepository;
+        this.eventLogService = eventLogService;
     }
 
-
-        /**
+    /**
      * {@inheritDoc}
      *
      * <p>Esta implementación procesa cada lectura del mensaje en el orden
@@ -216,20 +206,34 @@ public class ReadingServiceImpl implements ReadingService {
             if (alarm != null) {
                 alarm.clear(reading.getMeasuredAt());
                 alarmRepository.save(alarm);
+                eventLogService.log(EventType.ALARM_CLEARED, "Se despejó la alarma de " + alarm.getSensor().getTag() + " (" + alarm.getLimitType() + ")", null,alarm.getSensor().getDevice());
+
             }
         } else {
             if (alarm == null) {
                 String message = buildMessage(sensor, toLimitType(alarmState),limit);
                 Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, message, reading.getMeasuredValue(), limit, reading.getMeasuredAt());
                 alarmRepository.save(newAlarm);
+                eventLogService.log(EventType.ALARM_RAISED, "Se disparó la alarma de " + sensor.getTag() + " (" + toLimitType(alarmState) + ")", null,newAlarm.getSensor().getDevice());
+
 
             }else{
                 if (alarm.getLimitType() != toLimitType(alarmState)) {
                     alarm.clear(reading.getMeasuredAt());
                     alarmRepository.save(alarm);
+
+                    eventLogService.log(EventType.ALARM_CLEARED, "Se despejó la alarma de " + alarm.getSensor().getTag() + " (" + alarm.getLimitType() + ")", null,alarm.getSensor().getDevice());
+
+
                     String message = buildMessage(sensor, toLimitType(alarmState),limit);
                     Alarm newAlarm = new Alarm(sensor, toLimitType(alarmState), alarmPriority, message, reading.getMeasuredValue(), limit, reading.getMeasuredAt());
                     alarmRepository.save(newAlarm);
+
+
+
+                    eventLogService.log(EventType.ALARM_RAISED, "Se disparó la alarma de " + sensor.getTag() + " (" + toLimitType(alarmState) + ")", null,newAlarm.getSensor().getDevice());
+
+
                 }
             }
         }

@@ -7,6 +7,7 @@ import java.util.List;
 import com.ollo.api.dto.AlarmHistoryResponseDto;
 import com.ollo.api.exception.InvalidRequestException;
 import com.ollo.api.mapper.AlarmMapper;
+import com.ollo.api.model.EventType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,16 +32,18 @@ public class AlarmServiceImpl implements AlarmService {
     private final AlarmRepository alarmRepository;
     private final AppUserRepository appUserRepository;
     private final AlarmMapper alarmMapper;
+    private final EventLogService eventLogService;
 
-    public AlarmServiceImpl(PendingAlarmRepository pendingAlarmRepository, AppUserRepository appUserRepository, AlarmRepository alarmRepository, PendingAlarmMapper pendingAlarmMapper,AlarmMapper alarmMapper) {
+    public AlarmServiceImpl(PendingAlarmRepository pendingAlarmRepository, PendingAlarmMapper pendingAlarmMapper, AlarmRepository alarmRepository, AppUserRepository appUserRepository, AlarmMapper alarmMapper, EventLogService eventLogService) {
         this.pendingAlarmRepository = pendingAlarmRepository;
         this.pendingAlarmMapper = pendingAlarmMapper;
-        this.appUserRepository = appUserRepository;
         this.alarmRepository = alarmRepository;
+        this.appUserRepository = appUserRepository;
         this.alarmMapper = alarmMapper;
+        this.eventLogService = eventLogService;
     }
 
-        /**
+    /**
      * {@inheritDoc}
      *
      * <p>Esta implementación consulta la vista {@code v_pending_alarm}, que
@@ -87,6 +90,11 @@ public class AlarmServiceImpl implements AlarmService {
 
         alarm.acknowledge(user, Instant.now(), comment);
         alarmRepository.save(alarm);
+
+        eventLogService.log(EventType.ALARM_ACKNOWLEDGED, "Reconoció la alarma de " + alarm.getSensor().getTag() + " (" + alarm.getLimitType() + ")", user,alarm.getSensor().getDevice());
+
+
+
     }
 
     @Override

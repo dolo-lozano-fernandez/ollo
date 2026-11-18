@@ -1,5 +1,6 @@
 package com.ollo.api.service;
 
+import com.ollo.api.model.EventType;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -21,12 +22,15 @@ public class AuthServiceImpl implements AuthService {
     private final TokenService tokenService;
     private final AppUserRepository appUserRepository;
     private final UserMapper userMapper;
+    private final EventLogService eventLogService;
 
-    public AuthServiceImpl(AppUserRepository appUserRepository, AuthenticationManager authenticationManager, TokenService tokenService, UserMapper userMapper) {
-        this.appUserRepository = appUserRepository;
+
+    public AuthServiceImpl(AuthenticationManager authenticationManager, TokenService tokenService, AppUserRepository appUserRepository, UserMapper userMapper, EventLogService eventLogService) {
         this.authenticationManager = authenticationManager;
         this.tokenService = tokenService;
+        this.appUserRepository = appUserRepository;
         this.userMapper = userMapper;
+        this.eventLogService = eventLogService;
     }
 
     @Override
@@ -36,6 +40,11 @@ public class AuthServiceImpl implements AuthService {
                 .unauthenticated(loginRequestDto.getUsername(), loginRequestDto.getPassword());
 
         Authentication authentication = authenticationManager.authenticate(authRequest);
+
+
+        AppUser user = appUserRepository.findByUserName(authentication.getName()).orElseThrow();
+
+        eventLogService.log(EventType.USER_LOGIN, "Inicio de sesion", user,null);
 
         String token = tokenService.generateToken(authentication);
 
