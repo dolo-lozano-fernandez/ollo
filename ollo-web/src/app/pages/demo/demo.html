@@ -1,13 +1,18 @@
 <div>
-  <div class="mb-10">
+  <div class="mb-4">
+    <div class="flex items-center gap-5">
+
+
     <h1 class="text-2xl font-bold">Demostración</h1>
-    <span class="badge badge-warning badge-sm">Solo administración</span>
+    <span class="badge badge-warning badge-xs">Solo administración</span>
+
+    </div>
     <p class="text-sm opacity-70">
       Provoca situaciones simuladas para ver cómo reacciona OLLO en vivo
     </p>
   </div>
 
-  <div class="mb-6">
+  <div class="mb-4">
     <h2 class="text-sm font-semibold opacity-70 mb-2">Cómo viaja un escenario</h2>
 
     <div class="flex flex-wrap gap-20">
@@ -84,7 +89,7 @@
     </div>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
     @for (scenario of scenarios; track scenario.key) {
       <app-scenario-card [scenario]="scenario" (run)="runScenario($event)" />
     }

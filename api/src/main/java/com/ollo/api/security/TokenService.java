@@ -31,6 +31,7 @@ public class TokenService {
         List<String> roles = authentication.getAuthorities()
                 .stream()
                 .map(authority -> authority.getAuthority())
+                .filter((aut)->aut.startsWith("ROLE_"))
                 .toList();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()

@@ -6,7 +6,6 @@ import { catchError, map, of, switchMap, timer } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { DeviceStatusService } from '../../services/DeviceStatusService';
-
 @Component({
   imports: [Logo, RouterOutlet, RouterLink, RouterLinkActive, DatePipe],
   selector: 'app-layout',

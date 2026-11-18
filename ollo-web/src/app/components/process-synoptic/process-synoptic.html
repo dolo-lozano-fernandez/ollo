@@ -132,9 +132,9 @@
   </text>
 
   <!-- ===== BOMBA ===== -->
-  <circle cx="300" cy="270" r="26" class="fill-base-200 stroke-base-content" />
-  <polygon points="290,256 290,284 318,270" class="fill-base-content opacity-70" />
-  <text x="300" y="315" text-anchor="middle" class="fill-base-content text-[8px] opacity-70">
+  <circle cx="250" cy="270" r="26" class="fill-base-200 stroke-base-content" />
+  <polygon points="240,256 240,284 267,270" class="fill-base-content opacity-70" />
+  <text x="250" y="315" text-anchor="middle" class="fill-base-content text-[8px] opacity-70">
     Bomba
   </text>
 
@@ -201,14 +201,14 @@
   </text>
 
   <!-- ===== PUNTOS DE SENSOR (datos luego) ===== -->
-  <circle cx="235" cy="270" r="6" class="fill-base-100 stroke-base-content" />
+  <circle cx="330" cy="270" r="6" class="fill-base-100 stroke-base-content" />
   <circle cx="535" cy="175" r="6" class="fill-base-100 stroke-base-content" />
   <circle cx="690" cy="263" r="6" class="fill-base-100 stroke-base-content" />
   <circle cx="890" cy="300" r="6" class="fill-base-100 stroke-base-content" />
 
   @let ft = readingByTag().get('FT-101');
   <text
-    x="235"
+    x="330"
     y="252"
     text-anchor="middle"
     [class]="'text-[10px] ' + alarm_zone_fill[ft?.alarmState ?? 'NORMAL']"
