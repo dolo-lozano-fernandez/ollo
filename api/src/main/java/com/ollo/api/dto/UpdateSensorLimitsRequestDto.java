@@ -1,7 +1,13 @@
 package com.ollo.api.dto;
 
 import java.math.BigDecimal;
-
+/**
+ * Datos de entrada para actualizar los límites de alarma de un sensor.
+ *
+ * Los cuatro límites (LL, L, H, HH) pueden venir vacíos, pero el servicio
+ * valida que al menos uno llegue, que vayan en orden ascendente y que estén
+ * dentro del rango del instrumento.
+ */
 public class UpdateSensorLimitsRequestDto {
 
     private BigDecimal limitLl;

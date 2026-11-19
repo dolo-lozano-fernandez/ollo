@@ -92,6 +92,16 @@ public class SensorServiceImpl implements SensorService {
         return sensorMapper.toResponseDto(sensor);
     }
 
+    /**
+     * Valida los límites de alarma antes de guardarlos: que al menos uno venga,
+     * que cada uno esté dentro del rango del instrumento y que vayan en orden
+     * ascendente estricto (LL &lt; L &lt; H &lt; HH), saltándose los nulos.
+     *
+     * @param sensor sensor sobre el que se validan (aporta el rango).
+     * @param dto    nuevos límites a validar.
+     * @throws InvalidRequestException si los cuatro vienen vacíos, si alguno está fuera del rango o si no van en orden ascendente.
+     */
+
     private void validateLimits(Sensor sensor, UpdateSensorLimitsRequestDto dto){
         List<BigDecimal> limites = new ArrayList<>();
 

@@ -9,6 +9,14 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ollo.api.dto.EventLogResponseDto;
 import com.ollo.api.service.EventLogService;
 
+
+/**
+ * Controlador REST del registro de auditoría.
+ *
+ * Expone el endpoint bajo {@code /api/events} para consultar los eventos
+ * del sistema (inicios de sesión, alarmas, cambios de configuración...),
+ * reservado a supervisores y administradores.
+ */
 @RestController
 @RequestMapping("/api/events")
 public class EventLogController {
@@ -20,6 +28,11 @@ public class EventLogController {
     }
 
 
+    /**
+     * Devuelve todos los eventos del registro de auditoría.
+     *
+     * @return lista de eventos ordenados del más reciente al más antiguo.
+     */
     @GetMapping()
     public List<EventLogResponseDto> get() {
       return  eventLogService.getEvents();

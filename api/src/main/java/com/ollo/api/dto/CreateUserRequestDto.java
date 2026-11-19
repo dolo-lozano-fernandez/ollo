@@ -4,10 +4,18 @@ import com.ollo.api.model.UserRole;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+
+/**
+ * Datos de entrada para crear un usuario.
+ *
+ * El usuario, la contraseña y el nombre completo son obligatorios; el correo
+ * es opcional.
+ */
 public class CreateUserRequestDto {
 
     @NotBlank
     private String userName;
+    /** Contraseña en claro; el servicio la cifra con BCrypt antes de guardarla. */
     @NotBlank
     private String password;
     @NotBlank

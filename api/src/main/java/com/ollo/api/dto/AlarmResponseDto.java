@@ -24,7 +24,7 @@ public class AlarmResponseDto {
     private String acknowledgedByUsername;
     private String ackComment;
 
-    // Estado calculado útil para el fronten
+
     private boolean acknowledged;
 
     public AlarmResponseDto(Long id, String sensorCode, String sensorName, LimitType limitType,

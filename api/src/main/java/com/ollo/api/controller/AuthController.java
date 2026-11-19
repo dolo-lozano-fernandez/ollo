@@ -14,6 +14,12 @@ import com.ollo.api.service.AuthService;
 
 import jakarta.validation.Valid;
 
+/**
+ * Controlador REST de autenticación.
+ *
+ * Expone los endpoints bajo {@code /api/auth} para iniciar sesión y
+ * consultar los datos del usuario autenticado.
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -24,11 +30,24 @@ public class AuthController {
         this.authService = authService;
     }
 
+    /**
+     * Autentica a un usuario con sus credenciales y devuelve su token de acceso.
+     *
+     * @param loginRequestDto usuario y contraseña de acceso.
+     * @return respuesta de acceso con el token JWT para autenticar las siguientes peticiones.
+     */
     @PostMapping("/login")
     public LoginResponseDto login(@Valid @RequestBody LoginRequestDto loginRequestDto) {
         return authService.login(loginRequestDto);
     }
 
+
+    /**
+     * Devuelve los datos del usuario autenticado en la petición actual.
+     *
+     * @param authentication contexto de seguridad con el usuario actual, inyectado por Spring Security.
+     * @return datos del usuario (usuario, nombre y rol), sin la contraseña.
+     */
     @GetMapping("/me")
     public UserResponseDto me(Authentication authentication){
        return authService.getCurrentUser(authentication.getName());

@@ -22,5 +22,13 @@ public interface AlarmRepository extends JpaRepository<Alarm,Long> {
      * @return la alarma abierta o vacío si el sensor no tiene ninguna.
      */
     Optional<Alarm> findBySensorAndClearedAtIsNull(Sensor sensor);
+
+    /**
+     * Busca las alarmas disparadas en un intervalo de tiempo.
+     *
+     * @param from instante inicial del intervalo (inclusive).
+     * @param to   instante final del intervalo (inclusive).
+     * @return alarmas con {@code raisedAt} entre {@code from} y {@code to}, ordenadas de la más reciente a la más antigua.
+     */
     List<Alarm> findByRaisedAtBetweenOrderByRaisedAtDesc(Instant from, Instant to);
 }

@@ -4,7 +4,12 @@ import com.ollo.api.model.ReadingQuality;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-
+/**
+ * Un punto del histórico de lecturas de un sensor.
+ *
+ * Contiene el instante de la medida, su valor y la calidad de la lectura
+ * (GOOD, UNCERTAIN o BAD).
+ */
 public class ReadingPointResponseDto {
     private final Instant measuredAt;
     private final BigDecimal measuredValue;

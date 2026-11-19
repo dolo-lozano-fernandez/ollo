@@ -23,21 +23,25 @@ public interface AlarmService {
     List<PendingAlarmResponseDto> findPending();
 
 
-    
-      /**
-     * Marca una alarma como reconocida por el usuario administrador,
-     * con el momento actual y un comentario opcional. El reconocimiento
-     * es permanente: una alarma ya reconocida no cambia al volver a
-     * invocar este método.
+
+    /**
+     * Marca una alarma como reconocida por un usuario, con el momento actual y un
+     * comentario opcional. El reconocimiento es permanente: una alarma ya
+     * reconocida no cambia al volver a invocar este método.
      *
-     * @param id      identificador de la alarma a reconocer.
-     * @param comment nota opcional del operador (máximo 255 caracteres).
-     * @throws ResourceNotFoundException si la alarma o el usuario
-     *         administrador no existen.
+     * @param id       identificador de la alarma a reconocer.
+     * @param comment  nota opcional del operador (máximo 255 caracteres).
+     * @param username usuario que reconoce la alarma.
+     * @throws ResourceNotFoundException si la alarma o el usuario no existen.
      */
-
     void acknowledge(Long id, String comment,String username);
-
+    /**
+     * Devuelve el histórico de alarmas registradas en un intervalo de tiempo.
+     *
+     * @param from instante inicial del intervalo (inclusive).
+     * @param to   instante final del intervalo (inclusive).
+     * @return lista de alarmas del intervalo, ordenadas de la más reciente a la más antigua.
+     */
 List<AlarmHistoryResponseDto> findHistory(Instant from, Instant to);
 
 }

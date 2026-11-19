@@ -23,10 +23,13 @@ import tools.jackson.databind.ObjectMapper;
 
 
 /**
- * Escucha el topic MQTT configurado y, por cada mensaje recibido, lo
- * deserializa a {@link ReadingRequestDto} y lo pasa al
- * {@link ReadingService} para su ingesta. Es la entrada principal de
- * datos del sistema cuando los dispositivos (ESP32 o simulador)
+ * Pasarela MQTT del sistema: recibe datos y envía órdenes.
+ *
+ * Se suscribe al topic de lecturas y, por cada mensaje, lo deserializa a
+ * {@link ReadingRequestDto} y lo pasa al {@link ReadingService} para su
+ * ingesta. También recibe el estado de conexión del equipo (online/offline)
+ * y publica las órdenes de escenario de la demostración. Es la entrada
+ * principal de datos del sistema cuando los dispositivos (ESP32 o simulador)
  * publican sus lecturas.
  */
 @Component
@@ -60,10 +63,10 @@ public class MqttGateway {
     }
 
 
-        /**
-     * Se conecta al broker MQTT cuando la aplicación ha terminado de
-     * arrancar y se suscribe al topic configurado con QoS 1. La conexión
-     * se reintenta automáticamente si se pierde ({@code automaticReconnect}).
+    /**
+     * Se conecta al broker MQTT cuando la aplicación ha terminado de arrancar y se
+     * suscribe, con QoS 1, al topic de lecturas y al de estado del equipo. La
+     * conexión se reintenta automáticamente si se pierde ({@code automaticReconnect}).
      */
     @EventListener(ApplicationReadyEvent.class)
     public void connect() {
@@ -106,7 +109,14 @@ public class MqttGateway {
             log.warn("Message on {} rejected: {}", topic, e.getMessage());
         }
     }
-
+    /**
+     * Callback invocado por cada mensaje del topic de estado. Lee el estado
+     * (online/offline) y se lo pasa al {@link DeviceStatusService}. Si falla, el
+     * mensaje se descarta con un aviso en el log.
+     *
+     * @param topic   topic del que llega el mensaje.
+     * @param message mensaje MQTT recibido.
+     */
     private void handleStatus(String topic,MqttMessage message){
         try {
             String status = new String(message.getPayload(),StandardCharsets.UTF_8);
@@ -116,7 +126,13 @@ public class MqttGateway {
             log.warn("Status message on {} rejected: {}", topic, e.getMessage());
         }
     }
-
+    /**
+     * Publica una orden de escenario en el topic de la demostración para que el
+     * simulador la adopte. Si la publicación falla, se registra en el log sin
+     * interrumpir el flujo.
+     *
+     * @param scenario clave del escenario a activar.
+     */
     public void publishScenario(String scenario) {
         try {
             MqttMessage message = new MqttMessage(scenario.getBytes(StandardCharsets.UTF_8));

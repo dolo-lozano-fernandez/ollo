@@ -70,6 +70,16 @@ public class ReadingController {
         return ResponseEntity.ok(response);
     }
 
+    /**
+     * Devuelve el histórico de lecturas de un sensor en un intervalo de tiempo.
+     *
+     * @param tag  identificador del sensor (tag ISA 5.1, p. ej. {@code TT-101}).
+     * @param from instante inicial del intervalo (inclusive).
+     * @param to   instante final del intervalo (inclusive).
+     * @return lista de puntos (valor, calidad e instante) del sensor, ordenados del más antiguo al más reciente.
+     * @throws InvalidRequestException si {@code from} no es anterior a {@code to} o el intervalo supera las 8 horas.
+     * @throws ResourceNotFoundException si no existe ningún sensor con ese tag.
+     */
     @GetMapping()
     List<ReadingPointResponseDto> findHistory(@RequestParam String tag,@RequestParam Instant from,@RequestParam Instant to){
        return readingService.findHistory(tag,from,to);

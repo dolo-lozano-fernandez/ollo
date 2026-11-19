@@ -6,6 +6,13 @@ import com.ollo.api.model.LimitType;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+
+/**
+ * Datos de una alarma para el histórico.
+ *
+ * Representa una alarma ya registrada, con el sensor afectado, su gravedad,
+ * los instantes de disparo, despeje y reconocimiento, y quién la reconoció.
+ */
 public class AlarmHistoryResponseDto {
   public final String tag;
     public final String sensorName;

@@ -36,6 +36,15 @@ public interface SensorService{
      *         con ese identificador.
      */
     SensorResponseDto getSensorById(Integer id);
-
+    /**
+     * Actualiza los límites de alarma de un sensor y registra el cambio en la auditoría.
+     *
+     * @param id                           identificador del sensor a modificar.
+     * @param updateSensorLimitsRequestDto nuevos límites de alarma (LL, L, H, HH).
+     * @param username                     usuario que realiza el cambio.
+     * @return datos del sensor ya actualizado.
+     * @throws ResourceNotFoundException si no existe ningún sensor con ese id.
+     * @throws InvalidRequestException   si los límites no son válidos (fuera del rango, sin orden ascendente o todos vacíos).
+     */
     SensorResponseDto updateSensorLimits(Integer id, UpdateSensorLimitsRequestDto updateSensorLimitsRequestDto,String username);
 }

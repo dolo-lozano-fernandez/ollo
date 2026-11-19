@@ -76,6 +76,14 @@ public class AlarmController {
 
     }
 
+    /**
+     * Devuelve el histórico de alarmas registradas en un intervalo de tiempo.
+     *
+     * @param from instante inicial del intervalo (inclusive).
+     * @param to   instante final del intervalo (inclusive).
+     * @return lista de alarmas registradas entre {@code from} y {@code to}.
+     */
+
     @GetMapping()
     public List<AlarmHistoryResponseDto> findHistory(@RequestParam Instant from,@RequestParam Instant to){
        return alarmService.findHistory(from,to);

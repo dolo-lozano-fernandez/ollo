@@ -4,10 +4,17 @@ import com.ollo.api.dto.AlarmHistoryResponseDto;
 import com.ollo.api.model.Alarm;
 import com.ollo.api.model.Sensor;
 import org.springframework.stereotype.Component;
-
+/**
+ * Convierte entidades {@code Alarm} en los DTO de salida de las alarmas.
+ */
 @Component
 public class AlarmMapper {
-
+    /**
+     * Transforma una alarma en su DTO para el histórico.
+     *
+     * @param alarm alarma a convertir.
+     * @return DTO con los datos de la alarma; {@code acknowledgedBy} es {@code null} si todavía no se ha reconocido.
+     */
     public AlarmHistoryResponseDto toHistory(Alarm alarm){
         Sensor sensor = alarm.getSensor();
         String acknowledgedBy = alarm.getAcknowledgedBy() != null

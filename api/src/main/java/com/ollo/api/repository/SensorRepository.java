@@ -28,6 +28,11 @@ public interface SensorRepository extends JpaRepository<Sensor,Integer> {
      * @return lista de sensores activos.
      */
     List<Sensor> findByActiveTrueOrderByTagAsc();
-
+    /**
+     * Busca un sensor por su tag.
+     *
+     * @param tag identificador del sensor (tag ISA 5.1, p. ej. {@code TT-101}).
+     * @return el sensor si existe, o un {@code Optional} vacío si no.
+     */
     Optional<Sensor> findByTag(String tag);
 }

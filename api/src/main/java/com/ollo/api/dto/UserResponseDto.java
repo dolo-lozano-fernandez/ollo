@@ -1,7 +1,11 @@
 package com.ollo.api.dto;
 
 import com.ollo.api.model.UserRole;
-
+/**
+ * Datos del usuario autenticado.
+ *
+ * Devuelve el usuario, el nombre y el rol, sin exponer nunca la contraseña.
+ */
 public class UserResponseDto {
 
     private final String username;

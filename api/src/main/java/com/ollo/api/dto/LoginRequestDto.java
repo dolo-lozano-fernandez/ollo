@@ -2,6 +2,12 @@ package com.ollo.api.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+
+/**
+ * Credenciales de acceso para el inicio de sesión.
+ *
+ * El usuario y la contraseña son obligatorios.
+ */
 public class LoginRequestDto {
 
     @NotBlank

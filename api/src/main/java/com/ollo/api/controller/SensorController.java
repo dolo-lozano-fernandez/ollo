@@ -58,6 +58,17 @@ public class SensorController {
         return ResponseEntity.ok(sensors);
     }
 
+    /**
+     * Actualiza los límites de alarma de un sensor y registra el cambio en la auditoría.
+     *
+     * @param id                           identificador del sensor a modificar.
+     * @param updateSensorLimitsRequestDto nuevos límites de alarma (LL, L, H, HH).
+     * @param authentication               contexto de seguridad con el usuario que realiza el cambio, inyectado por Spring Security.
+     * @return datos del sensor ya actualizado.
+     * @throws ResourceNotFoundException si no existe ningún sensor con ese id.
+     * @throws InvalidRequestException   si los límites no son válidos (fuera del rango del sensor, sin orden ascendente o todos vacíos).
+     */
+
     @PutMapping("/{id}/limits")
     public SensorResponseDto updateSensorLimits(@PathVariable Integer id, @RequestBody UpdateSensorLimitsRequestDto updateSensorLimitsRequestDto, Authentication authentication) {
        return sensorService.updateSensorLimits(id, updateSensorLimitsRequestDto,authentication.getName());

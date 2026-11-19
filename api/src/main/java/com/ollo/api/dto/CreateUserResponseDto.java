@@ -2,6 +2,11 @@ package com.ollo.api.dto;
 
 import com.ollo.api.model.UserRole;
 
+/**
+ * Datos de salida de un usuario recién creado.
+ *
+ * Devuelve el usuario, el nombre y el rol, sin exponer nunca la contraseña.
+ */
 public class CreateUserResponseDto {
 
     private final String userName;

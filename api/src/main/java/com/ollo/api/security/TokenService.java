@@ -12,7 +12,9 @@ import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
-
+/**
+ * Genera los tokens JWT de acceso de la API.
+ */
 @Service
 public class TokenService {
 
@@ -24,6 +26,16 @@ public class TokenService {
         this.expirationHours = expirationHours;
     }
 
+    /**
+     * Genera un token JWT para un usuario ya autenticado.
+     *
+     * El token incluye el emisor, el usuario (subject), las fechas de emisión y
+     * caducidad, y sus roles en el claim {@code roles} (solo las autoridades que
+     * empiezan por {@code ROLE_}). Firmado con HMAC-SHA256.
+     *
+     * @param authentication usuario autenticado del que se genera el token.
+     * @return el token JWT firmado, listo para enviar al cliente.
+     */
     public String generateToken(Authentication authentication) {
         Instant now = Instant.now();
         Instant expiresAt = now.plus(expirationHours, ChronoUnit.HOURS);
