@@ -1,8 +1,10 @@
 package com.ollo.api.service;
 
 import com.ollo.api.dto.SensorResponseDto;
+import com.ollo.api.dto.UpdateSensorLimitsRequestDto;
 import com.ollo.api.exception.ResourceNotFoundException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -35,4 +37,5 @@ public interface SensorService{
      */
     SensorResponseDto getSensorById(Integer id);
 
+    SensorResponseDto updateSensorLimits(Integer id, UpdateSensorLimitsRequestDto updateSensorLimitsRequestDto,String username);
 }

@@ -1,9 +1,11 @@
 package com.ollo.api.controller;
 
 import com.ollo.api.dto.SensorResponseDto;
+import com.ollo.api.dto.UpdateSensorLimitsRequestDto;
 import com.ollo.api.exception.ResourceNotFoundException;
 import com.ollo.api.service.SensorService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -54,6 +56,11 @@ public class SensorController {
         SensorResponseDto sensors = sensorService.getSensorById(id);
 
         return ResponseEntity.ok(sensors);
+    }
+
+    @PutMapping("/{id}/limits")
+    public SensorResponseDto updateSensorLimits(@PathVariable Integer id, @RequestBody UpdateSensorLimitsRequestDto updateSensorLimitsRequestDto, Authentication authentication) {
+       return sensorService.updateSensorLimits(id, updateSensorLimitsRequestDto,authentication.getName());
     }
 
 }

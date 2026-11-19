@@ -123,4 +123,20 @@ public class Sensor {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    public void setLimitLl(BigDecimal limitLl) {
+        this.limitLl = limitLl;
+    }
+
+    public void setLimitL(BigDecimal limitL) {
+        this.limitL = limitL;
+    }
+
+    public void setLimitH(BigDecimal limitH) {
+        this.limitH = limitH;
+    }
+
+    public void setLimitHh(BigDecimal limitHh) {
+        this.limitHh = limitHh;
+    }
 }

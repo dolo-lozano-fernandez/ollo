@@ -1,0 +1,74 @@
+<div class="modal modal-open">
+  <div class="modal-box max-w-lg">
+    <!-- Cabecera: pon aquí el tag, el nombre y el rango del sensor -->
+    <h3 class="text-lg font-semibold">Editar límites</h3>
+    <p class="text-sm opacity-70 mb-4">
+      {{ sensor().name }} · rango {{ sensor().rangeMin }}–{{ sensor().rangeMax }}
+      {{ sensor().unit }}
+      <!-- nombre del sensor · rango min–max unidad -->
+    </p>
+
+    <!-- engancha este form a tu formGroup y a su submit -->
+    <form
+      class="grid grid-cols-2 gap-4"
+      (ngSubmit)="onSubmit()"
+      [formGroup]="changeLimitsForm"
+    >
+      <label class="form-control w-full">
+        <span class="label-text text-error mb-1 block">LL · alarma baja-baja</span>
+        <!-- control limitLl -->
+        <input
+          type="number"
+          step="any"
+          class="input input-bordered w-full"
+          formControlName="limitLl"
+        />
+      </label>
+
+      <label class="form-control w-full">
+        <span class="label-text text-warning mb-1 block">L · aviso bajo</span>
+        <!-- control limitL -->
+        <input
+          type="number"
+          step="any"
+          class="input input-bordered w-full"
+          formControlName="limitL"
+        />
+      </label>
+
+      <label class="form-control w-full">
+        <span class="label-text text-warning mb-1 block">H · aviso alto</span>
+        <!-- control limitH -->
+        <input
+          type="number"
+          step="any"
+          class="input input-bordered w-full"
+          formControlName="limitH"
+        />
+      </label>
+
+      <label class="form-control w-full">
+        <span class="label-text text-error mb-1 block">HH · alarma alta-alta</span>
+        <!-- control limitHh -->
+        <input
+          type="number"
+          step="any"
+          class="input input-bordered w-full"
+          formControlName="limitHh"
+        />
+      </label>
+    </form>
+
+    <!-- zona de error: muestra aquí el mensaje del backend (400) cuando lo haya -->
+    @if (errorMessage()) {
+      <p class="text-error text-sm mt-2">{{ errorMessage() }}</p>
+    }
+
+    <div class="modal-action">
+      <!-- Cancelar: emite tu output cancel -->
+      <button type="button" class="btn btn-ghost" (click)="cancel.emit()">Cancelar</button>
+      <!-- Guardar: dispara el submit / emite save con el valor del form -->
+      <button type="submit" class="btn btn-primary" (click)="onSubmit()">Guardar</button>
+    </div>
+  </div>
+</div>

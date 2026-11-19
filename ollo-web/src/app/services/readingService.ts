@@ -4,6 +4,7 @@ import { LatestReading } from '../models/latest-reading.model';
 import { HttpClient } from '@angular/common/http';
 import { ReadingPoint } from '../models/reading-point.model';
 import { Sensor } from '../models/sensor-model';
+import { UpdateSensorLimits } from '../models/update-sensor-limits.model';
 
 @Injectable({ providedIn: 'root' })
 export class ReadingsService {
@@ -19,5 +20,9 @@ export class ReadingsService {
 
   getSensors(): Observable<Sensor[]> {
     return this.httpClient.get<Sensor[]>('/api/sensors');
+  }
+
+  updateLimits(id:number,updateSensorLimits: UpdateSensorLimits):Observable<Sensor>{
+    return this.httpClient.put<Sensor>(`/api/sensors/${id}/limits`,updateSensorLimits)
   }
 }
