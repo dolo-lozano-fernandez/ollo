@@ -19,7 +19,7 @@ export class AuthService {
     localStorage.removeItem('token');
   }
 
-  
+
   isAdmin(): boolean {
     return this.getRoles().includes('ROLE_ADMIN');
   }
@@ -39,6 +39,11 @@ export class AuthService {
   }
 
   canViewAudit(): boolean {
+    return this.getRoles().includes('ROLE_ADMIN') || this.getRoles().includes('ROLE_SUPERVISOR');
+  }
+
+
+   canConfigure(): boolean {
     return this.getRoles().includes('ROLE_ADMIN') || this.getRoles().includes('ROLE_SUPERVISOR');
   }
 }

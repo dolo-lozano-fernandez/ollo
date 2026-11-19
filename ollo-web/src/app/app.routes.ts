@@ -15,6 +15,8 @@ import { adminGuard } from './guards/admin.guard';
 import { CreateUser } from './pages/create-user/create-user';
 import { AuditLog } from './pages/audit-log/audit-log';
 import { auditGuard } from './guards/audit.guard';
+import { Configuration } from './pages/configuration/configuration';
+import { configGuard } from './guards/config.guard';
 
 export const routes: Routes = [
   {
@@ -36,6 +38,7 @@ export const routes: Routes = [
       { path: 'history', component: History },
       { path: 'usuarios', component: CreateUser, canActivate: [adminGuard] },
       { path: 'registro', component: AuditLog , canActivate: [auditGuard] },
+      { path: 'configuracion', component: Configuration , canActivate: [configGuard] },
       { path: '**', component: NotFound },
     ],
   },

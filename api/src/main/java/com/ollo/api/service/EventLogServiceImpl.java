@@ -1,5 +1,12 @@
 package com.ollo.api.service;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.ollo.api.dto.EventLogResponseDto;
 import com.ollo.api.mapper.EventLogMapper;
 import com.ollo.api.model.AppUser;
@@ -7,13 +14,6 @@ import com.ollo.api.model.Device;
 import com.ollo.api.model.EventLog;
 import com.ollo.api.model.EventType;
 import com.ollo.api.repository.EventLogRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 public class EventLogServiceImpl implements EventLogService{

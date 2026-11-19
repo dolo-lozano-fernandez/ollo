@@ -28,12 +28,11 @@
 
       @if (eventsResource.isLoading() && eventsResource.value().length === 0) {
         <div class="flex justify-center p-6">
-          <app-loading/> </div>
-      }
-      @else if (eventsResource.value().length === 0) {
+          <app-loading />
+        </div>
+      } @else if (eventsResource.value().length === 0) {
         <p class="opacity-70">No hay eventos registrados.</p>
-      }
-      @else {
+      } @else {
         <div class="overflow-auto max-h-[70vh]">
           <table class="table table-zebra table-pin-rows">
             <thead>
@@ -52,7 +51,7 @@
                     {{ event.occurredAt | date: 'dd/MM/yyyy HH:mm:ss' }}
                   </td>
                   <td>
-                    <span class="badge badge-ghost">{{ event.eventType }}</span>
+                    <span class="badge badge-ghost">{{ eventTypeLabels[event.eventType] }}</span>
                   </td>
                   <td>{{ event.description }}</td>
                   <td>{{ event.username ?? '—' }}</td>

@@ -1,17 +1,18 @@
 package com.ollo.api.controller;
 
 
-import com.ollo.api.dto.CreateUserRequestDto;
-import com.ollo.api.dto.CreateUserResponseDto;
-import com.ollo.api.service.UserService;
-import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.ollo.api.dto.CreateUserRequestDto;
+import com.ollo.api.dto.CreateUserResponseDto;
+import com.ollo.api.service.UserService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/users")

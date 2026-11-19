@@ -4,6 +4,7 @@ import { EventLog } from '../../models/eventLog.model';
 import { DatePipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Loading } from '../../components/loading/loading';
+import { EVENT_TYPE_LABELS } from '../../models/event-labels';
 
 @Component({
   imports: [DatePipe,Loading],
@@ -20,4 +21,6 @@ export class AuditLog {
   stream: () => this.eventLogService.getEvents(),
   defaultValue: [] as EventLog[],
 });
+
+eventTypeLabels = EVENT_TYPE_LABELS;
 }

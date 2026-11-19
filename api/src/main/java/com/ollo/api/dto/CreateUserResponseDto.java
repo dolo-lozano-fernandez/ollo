@@ -1,8 +1,6 @@
 package com.ollo.api.dto;
 
 import com.ollo.api.model.UserRole;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 public class CreateUserResponseDto {
 

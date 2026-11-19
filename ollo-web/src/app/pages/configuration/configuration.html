@@ -1,0 +1,74 @@
+<div class="card bg-base-200 shadow">
+  <div class="card-body">
+    <h2 class="card-title">Configuración de sensores</h2>
+    <p class="text-sm opacity-70 mb-2">
+      Parámetros de cada sensor y sus umbrales de alarma (solo lectura).
+    </p>
+
+    @if (sensorsResource.isLoading() && sensorsResource.value().length === 0) {
+      <div class="flex justify-center py-10">
+        <app-loading />
+      </div>
+    } @else if (sensorsResource.error()) {
+      <div class="py-10 text-center text-error">No se pudo cargar la configuración.</div>
+    } @else if (sensorsResource.value().length === 0) {
+      <div class="py-10 text-center opacity-60">No hay sensores configurados.</div>
+    } @else {
+      <div class="overflow-auto max-h-[70vh]">
+        <table class="table table-zebra table-pin-rows">
+          <thead>
+            <tr>
+              <th>Tag</th>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Unidad</th>
+              <th>Escala</th>
+              <th class="text-right text-error">LL</th>
+              <th class="text-right text-warning">L</th>
+              <th class="text-right text-warning">H</th>
+              <th class="text-right text-error">HH</th>
+              <th class="text-center">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (sensor of sensorsResource.value(); track sensor.id) {
+              <tr>
+                <td class="font-mono font-semibold">{{ sensor.tag }}</td>
+                <td>{{ sensor.name }}</td>
+                <td>
+                  <span class="badge badge-ghost badge-sm">{{
+                    sensorTypeLabels[sensor.type] ?? sensor.type
+                  }}</span>
+                </td>
+                <td>{{ sensor.unit }}</td>
+                <td class="whitespace-nowrap tabular-nums">
+                  {{ sensor.rangeMin | number: '1.0-1' }}–{{ sensor.rangeMax | number: '1.0-1' }}
+                  {{ sensor.unit }}
+                </td>
+                <td class="text-right tabular-nums">
+                  {{ sensor.limitLl != null ? (sensor.limitLl | number: '1.0-1') : '—' }}
+                </td>
+                <td class="text-right tabular-nums">
+                  {{ sensor.limitL != null ? (sensor.limitL | number: '1.0-1') : '—' }}
+                </td>
+                <td class="text-right tabular-nums">
+                  {{ sensor.limitH != null ? (sensor.limitH | number: '1.0-1') : '—' }}
+                </td>
+                <td class="text-right tabular-nums">
+                  {{ sensor.limitHh != null ? (sensor.limitHh | number: '1.0-1') : '—' }}
+                </td>
+                <td class="text-center">
+                  @if (sensor.active) {
+                    <span class="badge badge-success badge-sm">Activo</span>
+                  } @else {
+                    <span class="badge badge-ghost badge-sm">Inactivo</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
