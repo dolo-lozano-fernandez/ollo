@@ -121,7 +121,6 @@ public class SensorServiceImpl implements SensorService {
             }
 
             if(limite.compareTo(sensor.getRangeMin()) < 0  || limite.compareTo(sensor.getRangeMax()) > 0){
-
                 throw  new InvalidRequestException("Value " + limite + " is out of the sensor range (" + sensor.getRangeMin() + " to " + sensor.getRangeMax() + " " + sensor.getUnit() + ")");
             }
 
