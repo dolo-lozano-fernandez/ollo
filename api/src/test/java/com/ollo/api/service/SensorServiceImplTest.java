@@ -6,6 +6,7 @@ import com.ollo.api.exception.InvalidRequestException;
 import com.ollo.api.exception.ResourceNotFoundException;
 import com.ollo.api.mapper.SensorMapper;
 import com.ollo.api.model.AppUser;
+import com.ollo.api.model.EventType;
 import com.ollo.api.model.Sensor;
 import com.ollo.api.repository.AppUserRepository;
 import com.ollo.api.repository.SensorRepository;
@@ -110,6 +111,13 @@ class SensorServiceImplTest {
         assertEquals(esperado, resultado);
 
         verify(sensorRepository).save(sensor);
+
+        verify(eventLogService).log(
+                eq(EventType.SYSTEM_CONFIG_CHANGE),
+                anyString(),
+                eq(user),
+                any()
+        );
     }
 
 
