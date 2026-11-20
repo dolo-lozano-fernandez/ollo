@@ -7,5 +7,40 @@ services:
       MYSQL_DATABASE: ollo
       MYSQL_USER: ollo_app
       MYSQL_PASSWORD: ${DB_PASSWORD}
+      FLYWAY_PASSWORD: ${FLYWAY_PASSWORD}
     ports:
       - "3307:3306"
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: ollo-mosquitto
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    ports:
+      - "1883:1883"
+
+  api:
+    build: ./api
+    container_name: ollo-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+      FLYWAY_PASSWORD: ${FLYWAY_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ollo?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      SPRING_FLYWAY_URL: jdbc:mysql://mysql:3306/ollo
+      OLLO_MQTT_BROKER_URL: tcp://mosquitto:1883
+    ports:
+      - "8080:8080"
