@@ -1,10 +1,10 @@
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ReadingsService } from '../../services/readingService';
-import { ReadingPoint } from '../../models/reading-point.model';
 import { SensorChart } from '../../components/sensor-chart/sensor-chart';
 import { Loading } from '../../components/loading/loading';
-import { delay, map } from 'rxjs';
+import { delay, forkJoin, map, filter } from 'rxjs';
 import { Sensor } from '../../models/sensor-model';
+import { SensorSeries } from '../../models/sensor-series.model';
 
 @Component({
   imports: [SensorChart, Loading],
@@ -14,15 +14,15 @@ import { Sensor } from '../../models/sensor-model';
 })
 export class Trends implements OnInit, OnDestroy {
   readingService = inject(ReadingsService);
-  readings = signal<ReadingPoint[]>([]);
+  readings = signal<SensorSeries[]>([]);
   sensors = signal<Sensor[]>([]);
 
-  tag = signal('TT-101');
+  selectedTags = signal<string[]>([]);
   range = signal<string>('1');
 
   loading = signal<boolean>(false);
 
-  currentSensor = computed(() => this.sensors().find((sensor) => sensor.tag === this.tag()));
+  selectedSensors = computed(() => this.sensors().filter((sensor) => this.selectedTags().includes(sensor.tag)));
 
   showLimits = signal<boolean>(true);
 
@@ -45,13 +45,15 @@ export class Trends implements OnInit, OnDestroy {
   loadHistory(showSpinner = true) {
     const to = new Date().toISOString();
     const from = new Date(Date.now() - Number(this.range()) * 60 * 1000).toISOString();
-    let request = this.readingService.getHistory(this.tag(), from, to);
+
+    let request = forkJoin(this.selectedTags().map((tag)=>this.readingService.getHistory(tag,from,to).pipe(map((points)=>({tag,points})))))
+
 
     if (showSpinner) {
       request = request.pipe(delay(1500));
       this.loading.set(true);
     }
-    
+
     request.subscribe({
       next: (points) => {
         this.readings.set(points);
@@ -67,8 +69,16 @@ export class Trends implements OnInit, OnDestroy {
     });
   }
 
-  onSensorChange(sensorTag: string) {
-    this.tag.set(sensorTag);
+  toggleSensor(sensorTag: string) {
+    if(this.selectedTags().includes(sensorTag)){
+      if(this.selectedTags().length === 1){
+        return;
+      }
+      this.selectedTags.update((tags)=>tags.filter((tag)=>tag!==sensorTag))
+    }else{
+
+      this.selectedTags.update((tags)=>[...tags,sensorTag])
+    }
     this.loadHistory();
   }
 
