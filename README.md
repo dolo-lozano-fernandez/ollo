@@ -1,2 +1,79 @@
-# ollo-scada
-Real-time SCADA for HTST milk pasteurization: ESP32 sensors → MQTT → Spring Boot API → MySQL → Angular dashboard.
+# OLLO
+
+**OLLO** (Galician for *eye*) is a real-time supervision platform for small industrial plants, demonstrated on a dairy HTST pasteurizer. It collects sensor readings over MQTT, evaluates alarms (LL, L, H, HH, following ISA-18.2), keeps the full history and shows it all in a web dashboard designed after ISA-101 (colour only for abnormal states).
+
+Final project of the *Desarrollo de Aplicaciones Multiplataforma* (DAM) vocational degree, 2026.
+
+## Architecture
+
+```
+Simulator ──MQTT──> Mosquitto ──> Spring Boot API ──> MySQL
+                                        │
+                                        └──REST/JWT──> Angular web app
+```
+
+- **Simulator** (Java): publishes the pasteurizer readings once per second and accepts demo scenarios. It uses MQTT Last Will, so the platform detects when the device goes offline.
+- **API** (Java 25, Spring Boot 4): stores readings with their quality (GOOD / BAD), calculates the holding time (RT-101), raises and clears alarms, and logs every relevant action in an audit trail.
+- **Database** (MySQL 8.4): schema managed with Flyway migrations (V1 to V6).
+- **Web app** (Angular, Tailwind CSS, daisyUI, ECharts): home dashboard, alarms, trends, alarm history, demo scenarios, limit configuration and user management.
+
+## Quick start
+
+Requirements: Docker and Docker Compose.
+
+
+Before the first run, set the environment variables used in `docker-compose.yml` (database and admin passwords). No secrets are stored in the repository.
+
+```bash
+git clone https://github.com/dololozanofernandez-cloud/ollo-scada
+cd ollo-scada
+docker compose up -d --build
+```
+
+This starts four containers: `ollo-mysql`, `ollo-mosquitto`, `ollo-api` and `ollo-web`.
+
+Then start the simulator separately (run its main class from the IDE). It publishes a reading every second.
+
+Open the web app at http://localhost:4200
+
+
+## Roles
+
+| Role | Can do |
+|---|---|
+| OPERATOR | View the dashboard, trends and history; acknowledge alarms |
+| SUPERVISOR | Everything above, plus change alarm limits and read the audit log |
+| ADMIN | Everything above, plus manage users, launch demo scenarios and send manual readings |
+
+## Main API endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/auth/login` | Log in and get a JWT (8 h) |
+| `GET /api/readings/latest` | Latest value of every sensor, with its alarm state |
+| `GET /api/readings?tag=&from=&to=` | Sensor history (max. 8 h range) |
+| `GET /api/alarms/pending` | Alarms the operator must see |
+| `POST /api/alarms/{id}/acknowledge` | Acknowledge an alarm, with an optional comment |
+| `GET /api/alarms?from=&to=` | Alarm history |
+| `PUT /api/sensors/{id}/limits` | Change alarm limits |
+| `GET /api/events` | Audit log |
+| `POST /api/users` · `PATCH /api/users/{username}/deactivate` | User management |
+| `POST /api/demo/scenario/{scenario}` | Launch a demo scenario in the simulator |
+| `GET /api/device/status` | Whether the device is online |
+
+## Demo scenarios
+
+From the **Demo** screen (ADMIN), the simulator can reproduce process faults: temperature drop, high flow, high pressure, faulty sensor (−127, stored as BAD and never raising alarms) and loss of communication.
+
+## Tests
+
+```bash
+cd api
+mvnw test
+```
+
+Unit tests (JUnit and Mockito) cover reading quality, holding-time calculation, alarm zones (including boundary values) and limit validation.
+
+## Author
+
+Dolo, 2026. Developed with the help of Claude (Anthropic) as described in the project report.
