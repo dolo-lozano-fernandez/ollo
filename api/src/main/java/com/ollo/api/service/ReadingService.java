@@ -39,7 +39,7 @@ public interface ReadingService {
      * @param from instante inicial del intervalo (inclusive).
      * @param to   instante final del intervalo (inclusive).
      * @return lista de puntos (valor, calidad e instante) del sensor, ordenados de la más antigua a la más reciente.
-     * @throws InvalidRequestException   si {@code from} no es anterior a {@code to} o el intervalo supera las 8 horas.
+     * @throws com.ollo.api.exception.InvalidRequestException   si {@code from} no es anterior a {@code to} o el intervalo supera las 8 horas.
      * @throws ResourceNotFoundException si no existe ningún sensor con ese tag.
      */
     List<ReadingPointResponseDto> findHistory(String tag, Instant from, Instant to);

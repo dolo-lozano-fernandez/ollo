@@ -5,7 +5,8 @@ export type EventType =
   | 'ALARM_ACKNOWLEDGED'
   | 'ALARM_CLEARED'
   | 'DEVICE_STATE_CHANGE'
-  | 'SYSTEM_CONFIG_CHANGE';
+  | 'SYSTEM_CONFIG_CHANGE'
+  | 'USER_DEACTIVATED';
 
 export interface EventLog {
   id: number;

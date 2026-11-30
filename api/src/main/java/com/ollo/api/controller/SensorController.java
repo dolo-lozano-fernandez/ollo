@@ -66,7 +66,7 @@ public class SensorController {
      * @param authentication               contexto de seguridad con el usuario que realiza el cambio, inyectado por Spring Security.
      * @return datos del sensor ya actualizado.
      * @throws ResourceNotFoundException si no existe ningún sensor con ese id.
-     * @throws InvalidRequestException   si los límites no son válidos (fuera del rango del sensor, sin orden ascendente o todos vacíos).
+     * @throws com.ollo.api.exception.InvalidRequestException   si los límites no son válidos (fuera del rango del sensor, sin orden ascendente o todos vacíos).
      */
 
     @PutMapping("/{id}/limits")

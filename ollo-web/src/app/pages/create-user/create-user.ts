@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { UserService } from '../../services/userService';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Role } from '../../models/create-user-response.model';
+import { EMPTY } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -17,6 +18,9 @@ export class CreateUser {
   successMessage = signal('');
   errorMessage = signal('');
 
+  deactivateSuccessMessage = signal('');
+  deactivateErrorMessage = signal('');
+
   public userForm = this.fb.group({
     userName: ['', Validators.required],
     password: ['', Validators.required],
@@ -29,7 +33,6 @@ export class CreateUser {
       return;
     }
 
-
     const request: CreateUserRequest = this.userForm.getRawValue();
 
     this.userService.createUser(request).subscribe({
@@ -41,6 +44,24 @@ export class CreateUser {
       error: (err) => {
         this.errorMessage.set(err.error?.message ?? 'No se pudo crear el usuario');
         this.successMessage.set('');
+      },
+    });
+  }
+
+  onDeactivate(userNameInput: HTMLInputElement) {
+    const trimmedName = userNameInput.value.trim();
+    if (trimmedName == '') {
+      return;
+    }
+    this.userService.deactivateUser(trimmedName).subscribe({
+      next: (user) => {
+        this.deactivateSuccessMessage.set('Usuario desactivado ' + user.fullName);
+        this.deactivateErrorMessage.set('');
+        userNameInput.value = '';
+      },
+      error: (err) => {
+        this.deactivateErrorMessage.set(err.error?.message ?? 'No se pudo desactivar el usuario');
+        this.deactivateSuccessMessage.set('');
       },
     });
   }

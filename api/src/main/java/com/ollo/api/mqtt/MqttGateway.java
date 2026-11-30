@@ -109,6 +109,7 @@ public class MqttGateway {
             log.warn("Message on {} rejected: {}", topic, e.getMessage());
         }
     }
+
     /**
      * Callback invocado por cada mensaje del topic de estado. Lee el estado
      * (online/offline) y se lo pasa al {@link DeviceStatusService}. Si falla, el
@@ -126,6 +127,7 @@ public class MqttGateway {
             log.warn("Status message on {} rejected: {}", topic, e.getMessage());
         }
     }
+
     /**
      * Publica una orden de escenario en el topic de la demostración para que el
      * simulador la adopte. Si la publicación falla, se registra en el log sin

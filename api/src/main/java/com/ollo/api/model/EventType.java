@@ -4,7 +4,8 @@ package com.ollo.api.model;
 public enum EventType {
     USER_LOGIN,
     USER_CREATED,
-    ALARM_RAISED,
+    USER_DEACTIVATED
+,    ALARM_RAISED,
     ALARM_ACKNOWLEDGED,
     ALARM_CLEARED,
     DEVICE_STATE_CHANGE,
