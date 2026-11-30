@@ -76,4 +76,6 @@ Unit tests (JUnit and Mockito) cover reading quality, holding-time calculation, 
 
 ## Author
 
-Dolo, 2026. Developed with the help of Claude (Anthropic) as described in the project report.
+Developed by Dolores Lozano Fernández — final project of the DAM degree, 2026.
+
+[LinkedIn](https://www.linkedin.com/in/dolores-lozano-fern%C3%A1ndez-b6a6a039b/)
