@@ -56,14 +56,24 @@ Simulator ──MQTT──> Mosquitto ──> Spring Boot API ──> MySQL
 
 - **Simulator** (Java): publishes the pasteurizer readings once per second and accepts demo scenarios. It uses MQTT Last Will, so the platform detects when the device goes offline.
 - **API** (Java 25, Spring Boot 4): stores readings with their quality (GOOD / BAD), calculates the holding time (RT-101), raises and clears alarms, and records relevant actions in an audit trail.
-- **Database** (MySQL 8.4): schema managed with Flyway migrations (V1 to V6).
+- **Database** (MySQL 8.4): schema managed with Flyway migrations (V1 to V6). Following least privilege, the application user can only `SELECT`, `INSERT` and `UPDATE`; a separate user runs the migrations.
 - **Web app** (Angular, Tailwind CSS, daisyUI, ECharts): the user interface.
 
 ## Quick start
 
 Requirements: Docker with Docker Compose, and a Java IDE to run the simulator.
 
-Before the first run, set the environment variables used in `docker-compose.yml` (database and admin passwords). No secrets are stored in the repository.
+Before the first run, create a `.env` file next to `docker-compose.yml` with your own values for these variables:
+
+```env
+MYSQL_ROOT_PASSWORD=<your-value>
+DB_PASSWORD=<your-value>
+FLYWAY_PASSWORD=<your-value>
+ADMIN_PASSWORD=<your-value>
+JWT_SECRET=<your-long-random-secret>
+```
+
+The `.env` file is ignored by Git. No secrets are stored in the repository.
 
 ```bash
 git clone https://github.com/dololozanofernandez-cloud/ollo-scada
@@ -71,7 +81,7 @@ cd ollo-scada
 docker compose up -d --build
 ```
 
-This starts four containers: `ollo-mysql`, `ollo-mosquitto`, `ollo-api` and `ollo-web`.
+Run the last command once the `.env` file is in place. This starts four containers: `ollo-mysql`, `ollo-mosquitto`, `ollo-api` and `ollo-web`.
 
 Then start the simulator separately (run its main class from the IDE). It publishes a reading every second.
 
