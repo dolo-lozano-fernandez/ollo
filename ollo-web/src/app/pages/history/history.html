@@ -22,7 +22,7 @@
         <input
           id="history-from"
           type="date"
-          class="input input-bordered w-full md:w-80"
+          class="input input-bordered w-full md:w-48 lg:w-80"
           [value]="from()"
           (change)="from.set($any($event.target).value); loadHistory()"
         />
@@ -33,7 +33,7 @@
         <input
           id="history-to"
           type="date"
-          class="input input-bordered w-full md:w-80"
+          class="input input-bordered w-full md:w-48 lg:w-80"
           [value]="to()"
           (change)="to.set($any($event.target).value); loadHistory()"
         />
@@ -83,7 +83,7 @@
     </div>
 
     <div class="hidden md:block overflow-auto max-h-[70vh]">
-      <table class="table table-zebra table-pin-rows">
+      <table class="table table-zebra table-pin-rows table-sm lg:table-md">
         <thead>
           <tr>
             <th>Variable</th>
@@ -119,7 +119,7 @@
                 @if (alarm.acknowledgedBy) {
                   {{ alarm.acknowledgedBy }}
                 } @else {
-                  <span class="badge badge-warning">Sin reconocer</span>
+                  <span class="badge badge-warning whitespace-nowrap">Sin reconocer</span>
                 }
               </td>
             </tr>

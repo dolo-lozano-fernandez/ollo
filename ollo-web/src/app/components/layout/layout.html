@@ -447,9 +447,9 @@
         </span>
       }
     }
-    <span class="text-sm tabular-nums hidden lg:inline mr-2">{{ now() | date: 'HH:mm:ss' }}</span>
-    <button class="btn btn-ghost" (click)="onLogout()">
-      <span class="hidden lg:inline">Cerrar sesión</span>
+    <span class="text-sm tabular-nums hidden xl:inline mr-2">{{ now() | date: 'HH:mm:ss' }}</span>
+    <button class="btn btn-ghost" aria-label="Cerrar sesión" (click)="onLogout()">
+      <span class="hidden xl:inline">Cerrar sesión</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
