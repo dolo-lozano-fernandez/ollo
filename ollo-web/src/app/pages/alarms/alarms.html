@@ -17,8 +17,8 @@
   </div>
 </div>
 
-<div class="flex items-center gap-4 mt-6 mb-4">
-  <div class="flex items-center gap-2 opacity-70">
+<div class="flex flex-col gap-2 mt-6 mb-4 md:flex-row md:items-center md:gap-4">
+  <div class="hidden md:flex items-center gap-2 opacity-70">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
@@ -36,10 +36,10 @@
   </div>
 
   <label class="flex items-center gap-2">
-    <span class="text-sm opacity-70">Variable</span>
+    <span class="text-sm opacity-70 w-20 md:w-auto">Variable</span>
     <select
       #variableSelect
-      class="select select-sm w-40"
+      class="select select-sm flex-1 md:flex-none md:w-40"
       (change)="variableFilter.set(variableSelect.value)"
     >
       <option value="ALL">Todas</option>
@@ -49,10 +49,10 @@
     </select>
   </label>
   <label class="flex items-center gap-2">
-    <span class="text-sm opacity-70">Prioridad</span>
+    <span class="text-sm opacity-70 w-20 md:w-auto">Prioridad</span>
     <select
       #prioritySelect
-      class="select select-sm w-40"
+      class="select select-sm flex-1 md:flex-none md:w-40"
       (change)="onPriorityChange(prioritySelect.value)"
     >
       <option value="ALL">Todas</option>
@@ -64,8 +64,65 @@
   </label>
 </div>
 
-<div class="flex gap-4 items-start">
-  <div class="overflow-x-auto flex-1 min-w-0">
+<div class="flex flex-col gap-3 md:hidden">
+  @for (alarm of filteredAlarms(); track alarm.id) {
+    <article
+      class="card card-border bg-base-200 border-base-300"
+      [class.border-primary]="selectedId() === alarm.id"
+    >
+      <div class="card-body p-4 gap-3">
+        <button type="button" class="flex flex-col gap-2 text-left" (click)="selectAlarm(alarm.id)">
+          <span class="flex items-center justify-between gap-2">
+            <span
+              class="badge badge-sm uppercase font-semibold"
+              [class]="priorityBadges[alarm.priority]"
+            >
+              {{ priorityLabels[alarm.priority] }}
+            </span>
+            <span class="font-semibold">
+              {{ alarm.tag }}
+              <span class="badge badge-outline badge-xs ml-1">{{ alarm.limitType }}</span>
+            </span>
+          </span>
+          <span class="text-sm opacity-70">{{ alarm.sensorName }}</span>
+          <span class="text-sm">{{ stateLabels[alarm.state] }}</span>
+          <span class="text-sm">
+            Valor {{ alarm.triggerValue | number: '1.1-1' }} {{ alarm.unit }} · Límite
+            {{ alarm.limitValue | number: '1.0-1' }} {{ alarm.unit }}
+          </span>
+          <span class="text-xs opacity-70">
+            {{ alarm.raisedAt | date: 'dd/MM HH:mm:ss' }} -
+            @if (alarm.clearedAt) {
+              {{ alarm.clearedAt | date: 'dd/MM HH:mm:ss' }}
+            } @else {
+              en curso
+            }
+          </span>
+        </button>
+        @if (alarm.state === 'ACTIVE_UNACKNOWLEDGED' || alarm.state === 'CLEARED_UNACKNOWLEDGED') {
+          <button
+            type="button"
+            class="btn btn-sm btn-outline w-full"
+            (click)="requestAcknowledge(alarm.id)"
+          >
+            Reconocer
+          </button>
+        }
+      </div>
+    </article>
+
+    @if (selectedId() === alarm.id) {
+      <app-alarm-detail
+        class="block w-full"
+        [alarm]="alarm"
+        (acknowledge)="requestAcknowledge($event)"
+      />
+    }
+  }
+</div>
+
+<div class="hidden md:flex md:flex-col gap-4 lg:flex-row lg:items-start">
+  <div class="overflow-x-auto min-w-0 lg:flex-1">
     <table class="table">
       <thead>
         <tr>
@@ -129,7 +186,7 @@
   </div>
   @if (selectedAlarm(); as alarm) {
     <app-alarm-detail
-      class="w-96 shrink-0"
+      class="block order-first w-full lg:order-none lg:w-96 lg:shrink-0"
       [alarm]="alarm"
       (acknowledge)="requestAcknowledge($event)"
     />

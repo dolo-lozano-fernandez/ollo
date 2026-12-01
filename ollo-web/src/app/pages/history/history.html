@@ -1,14 +1,14 @@
 <div class="card bg-base-200">
-  <div class="card-body">
+  <div class="card-body p-4 md:p-6">
     <h2 class="card-title mb-2">Histórico de alarmas</h2>
-    <div class="flex flex-wrap items-end gap-4 mb-4">
+    <div class="flex flex-col gap-3 mb-4 md:flex-row md:flex-wrap md:items-end md:gap-4">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"
         stroke-width="1.5"
         stroke="currentColor"
-        class="size-5 opacity-70 mb-3"
+        class="hidden md:block size-5 opacity-70 mb-3"
       >
         <path
           stroke-linecap="round"
@@ -18,32 +18,71 @@
       </svg>
 
       <div>
-        <label class="block text-xs opacity-70 mb-1">Desde</label>
+        <label for="history-from" class="block text-xs opacity-70 mb-1">Desde</label>
         <input
+          id="history-from"
           type="date"
-          class="input input-bordered"
+          class="input input-bordered w-full md:w-80"
           [value]="from()"
           (change)="from.set($any($event.target).value); loadHistory()"
         />
       </div>
 
       <div>
-        <label class="block text-xs opacity-70 mb-1">Hasta</label>
+        <label for="history-to" class="block text-xs opacity-70 mb-1">Hasta</label>
         <input
+          id="history-to"
           type="date"
-          class="input input-bordered"
+          class="input input-bordered w-full md:w-80"
           [value]="to()"
           (change)="to.set($any($event.target).value); loadHistory()"
         />
       </div>
 
-       <div>
-       <button class="btn btn-dash" (click)="exportCSV()">CSV</button>
+      <div>
+        <button class="btn btn-dash w-full md:w-auto" (click)="exportCSV()">CSV</button>
       </div>
-
-
     </div>
-    <div class="overflow-auto max-h-[70vh]">
+
+    <div class="flex flex-col gap-3 md:hidden">
+      @for (alarm of alarms(); track $index) {
+        <article class="flex flex-col gap-2 rounded-box border border-base-300 bg-base-100 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge" [class]="priorityBadges[alarm.priority]">
+              {{ priorityLabels[alarm.priority] }}
+            </span>
+            <span class="font-semibold">{{ alarm.tag }}</span>
+          </div>
+          <p class="text-sm opacity-70">{{ alarm.sensorName }}</p>
+          <p class="text-sm">{{ alarm.message }}</p>
+
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+            <dt class="opacity-70">Saltó</dt>
+            <dd>{{ alarm.raisedAt | date: 'dd/MM HH:mm:ss' }}</dd>
+
+            <dt class="opacity-70">Despejada</dt>
+            <dd>
+              @if (alarm.clearedAt) {
+                {{ alarm.clearedAt | date: 'dd/MM HH:mm:ss' }}
+              } @else {
+                <span class="badge badge-outline">Activa</span>
+              }
+            </dd>
+
+            <dt class="opacity-70">Reconocida</dt>
+            <dd>
+              @if (alarm.acknowledgedBy) {
+                {{ alarm.acknowledgedBy }}
+              } @else {
+                <span class="badge badge-warning">Sin reconocer</span>
+              }
+            </dd>
+          </dl>
+        </article>
+      }
+    </div>
+
+    <div class="hidden md:block overflow-auto max-h-[70vh]">
       <table class="table table-zebra table-pin-rows">
         <thead>
           <tr>

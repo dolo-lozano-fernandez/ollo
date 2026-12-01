@@ -1,7 +1,7 @@
-<div class="p-6">
+<div class="md:p-6">
   <div class="card bg-base-200 border border-base-300">
-    <div class="card-body">
-      <div class="flex items-center justify-between mb-2">
+    <div class="card-body p-4 md:p-6">
+      <div class="flex items-center justify-between gap-2 mb-2">
         <h1 class="card-title">Registro de auditoría</h1>
         <button
           class="btn btn-sm btn-outline gap-2 hover:text-primary"
@@ -33,7 +33,28 @@
       } @else if (eventsResource.value().length === 0) {
         <p class="opacity-70">No hay eventos registrados.</p>
       } @else {
-        <div class="overflow-auto max-h-[70vh]">
+        <div class="flex flex-col gap-3 md:hidden">
+          @for (event of eventsResource.value(); track event.id) {
+            <article class="flex flex-col gap-2 rounded-box border border-base-300 bg-base-100 p-4">
+              <div>
+                <span class="badge badge-ghost">{{ eventTypeLabels[event.eventType] }}</span>
+              </div>
+              <p class="text-xs opacity-70">
+                {{ event.occurredAt | date: 'dd/MM/yyyy HH:mm:ss' }}
+              </p>
+              <p class="text-sm wrap-break-word">{{ event.description }}</p>
+              <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+                <dt class="opacity-70">Usuario</dt>
+                <dd>{{ event.username ?? '—' }}</dd>
+
+                <dt class="opacity-70">Equipo</dt>
+                <dd>{{ event.deviceName ?? '—' }}</dd>
+              </dl>
+            </article>
+          }
+        </div>
+
+        <div class="hidden md:block overflow-auto max-h-[70vh]">
           <table class="table table-zebra table-pin-rows">
             <thead>
               <tr>
