@@ -1,8 +1,50 @@
 # OLLO
 
-**OLLO** (Galician for *eye*) is a real-time supervision platform for small industrial plants, demonstrated on a dairy HTST pasteurizer. It collects sensor readings over MQTT, evaluates alarms (LL, L, H, HH, following ISA-18.2), keeps the full history and shows it all in a web dashboard designed after ISA-101 (colour only for abnormal states).
+**OLLO** (Galician for *eye*) is a real-time supervision platform for small industrial plants, demonstrated on a dairy HTST pasteurizer. It collects sensor readings over MQTT, evaluates alarms (LL, L, H, HH, following ISA-18.2), keeps the full history and shows it all in a responsive web dashboard designed after ISA-101 (colour mainly highlights abnormal states).
 
 Final project of the *Desarrollo de Aplicaciones Multiplataforma* (DAM) vocational degree, 2026.
+
+## Screenshots
+
+The user interface is in Spanish.
+
+### Home
+
+![Home dashboard with live values and process diagram](ollo-capturas/home.png)
+
+### Alarms
+
+![Alarm management](ollo-capturas/alarms.png)
+
+### Trends
+
+![Process trends](ollo-capturas/trends.png)
+
+### Demo scenarios
+
+![Demo scenarios screen](ollo-capturas/demo.png)
+
+### Mobile and tablet
+
+Tested with Chrome device mode.
+
+<p>
+  <img src="ollo-capturas/home-mobile.png" alt="Home on mobile" width="250">
+  <img src="ollo-capturas/alarms-mobile.png" alt="Alarm cards on mobile" width="250">
+  <img src="ollo-capturas/alarm-ack-mobile.png" alt="Alarm acknowledgement on mobile" width="250">
+</p>
+
+<img src="ollo-capturas/home-tablet.png" alt="Home on tablet" width="600">
+
+## Features
+
+- Live dashboard with a process diagram.
+- Alarm management: raise, clear and acknowledge.
+- Trends with sensor and time range selection, and optional limit lines.
+- Alarm history with date filter and CSV export.
+- Audit log, alarm limit configuration and user management.
+- Detection of lost communication with the device.
+- Responsive layout: on phones, the alarms, alarm history and audit log tables become cards.
 
 ## Architecture
 
@@ -13,14 +55,13 @@ Simulator ──MQTT──> Mosquitto ──> Spring Boot API ──> MySQL
 ```
 
 - **Simulator** (Java): publishes the pasteurizer readings once per second and accepts demo scenarios. It uses MQTT Last Will, so the platform detects when the device goes offline.
-- **API** (Java 25, Spring Boot 4): stores readings with their quality (GOOD / BAD), calculates the holding time (RT-101), raises and clears alarms, and logs every relevant action in an audit trail.
+- **API** (Java 25, Spring Boot 4): stores readings with their quality (GOOD / BAD), calculates the holding time (RT-101), raises and clears alarms, and records relevant actions in an audit trail.
 - **Database** (MySQL 8.4): schema managed with Flyway migrations (V1 to V6).
-- **Web app** (Angular, Tailwind CSS, daisyUI, ECharts): home dashboard, alarms, trends, alarm history, demo scenarios, limit configuration and user management.
+- **Web app** (Angular, Tailwind CSS, daisyUI, ECharts): the user interface.
 
 ## Quick start
 
-Requirements: Docker and Docker Compose.
-
+Requirements: Docker with Docker Compose, and a Java IDE to run the simulator.
 
 Before the first run, set the environment variables used in `docker-compose.yml` (database and admin passwords). No secrets are stored in the repository.
 
@@ -36,7 +77,6 @@ Then start the simulator separately (run its main class from the IDE). It publis
 
 Open the web app at http://localhost:4200
 
-
 ## Roles
 
 | Role | Can do |
@@ -46,6 +86,8 @@ Open the web app at http://localhost:4200
 | ADMIN | Everything above, plus manage users, launch demo scenarios and send manual readings |
 
 ## Main API endpoints
+
+All endpoints except login require authentication. Some also require a specific role.
 
 | Endpoint | Purpose |
 |---|---|
