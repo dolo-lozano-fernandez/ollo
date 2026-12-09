@@ -1,28 +1,10 @@
--- =====================================================================
---  OLLO · Real-time supervision for HTST milk pasteurization
---  ("ollo" means "eye" in Galician)
---  Database schema · version 1
---  Engine: MySQL 8.0 or later (compatible with MariaDB 10.6+)
---
---  Design rules:
---    · All timestamps are stored in UTC. The frontend converts them
---      to local time.
---    · Users and sensors are never deleted, only deactivated (column
---      "active"), so readings and alarms stay traceable.
---    · Ranges, units and alarm limits live in the "sensor" table,
---      never hard-coded.
---    · Foreign keys use InnoDB's default behaviour (RESTRICT): a row
---      with dependent data cannot be deleted (e.g. a sensor with
---      readings).
---    · Names that are SQL keywords are avoided ("user", "event",
---      "limit", "key"), so the schema is portable and safe for ORMs.
--- =====================================================================
+
 
 SET time_zone = '+00:00';
 
 
 -- ---------------------------------------------------------------------
---  APP_USER · People who use the application
+--  APP_USER
 -- ---------------------------------------------------------------------
 CREATE TABLE app_user (
   id             INT UNSIGNED  NOT NULL AUTO_INCREMENT,
@@ -40,7 +22,7 @@ CREATE TABLE app_user (
 
 
 -- ---------------------------------------------------------------------
---  DEVICE · Each ESP32 (or the simulator) that publishes data
+--  DEVICE
 -- ---------------------------------------------------------------------
 CREATE TABLE device (
   id            INT UNSIGNED  NOT NULL AUTO_INCREMENT,
@@ -218,14 +200,7 @@ WHERE a.cleared_at IS NULL OR a.acknowledged_at IS NULL;
 
 
 -- =====================================================================
---  SEED DATA · HTST pasteurizer of the demo rig
---  Limits are the ones agreed on 3 Nov 2026:
---    TT-101  72 / 72.5 / 74.5 / 75   (HTST range 72-75 °C, EC 853/2004)
---    PT-101  2.0 / 2.3 / 3.6 / 3.9   (operating 2-4 kg/cm2 → bar)
---    FT-101  5 / 8 / 23.5 / 25       (upper from max flow for 15 s)
---    RT-101  15 / 16 / - / -         (minimum legal holding time)
---  Holding tube volume = 6.28 L  (Ø 50 mm × 3.2 m, assumption).
---  Max flow for 15 s = 6.28 / 15 × 60 = 25.1 L/min  (matches FT-101 HH).
+--  SEED DATA
 -- =====================================================================
 INSERT INTO device (code, name, location, description)
 VALUES ('esp32-htst-01', 'HTST pasteurizer - Line 1', 'Process room',

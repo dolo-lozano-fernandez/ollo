@@ -1,4 +1,4 @@
-# ---- Fase 1: construir el .jar (la cocina) ----
+# ---- Fase 1: construir el .jar  ----
 FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 COPY pom.xml .
@@ -6,7 +6,7 @@ RUN mvn dependency:go-offline
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-# ---- Fase 2: ejecutar el .jar (el plato) ----
+# ---- Fase 2: ejecutar el .jar  ----
 FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
