@@ -20,7 +20,7 @@ export class ExportService {
       'Comentario',
     ]
       .map((value) => `"${value.replace(/"/g, '""')}"`)
-      .join(',');
+      .join(';');
 
     csv.push(header);
 
@@ -40,7 +40,7 @@ export class ExportService {
         alarm.ackComment ?? '',
       ]
         .map((value) => `"${value.replace(/"/g, '""')}"`)
-        .join(',');
+        .join(';');
 
       csv.push(row);
     });
