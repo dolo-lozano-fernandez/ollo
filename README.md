@@ -77,7 +77,7 @@ The `.env` file is ignored by Git. No secrets are stored in the repository.
 
 ```bash
 git clone https://github.com/dolo-lozano-fernandez/ollo
-cd ollo-scada
+cd ollo
 docker compose up -d --build
 ```
 
